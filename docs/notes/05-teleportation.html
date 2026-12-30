@@ -427,9 +427,10 @@
 \end{split}\]</div>
 <p>Next, we take the state of the system as given by <span class="math notranslate nohighlight">\(\frac{1}{\sqrt{2}}\left[\alpha \vert 000\rangle + \beta\vert 100\rangle + \alpha\vert 011\rangle + \beta\vert 111\rangle\right]\)</span>, and apply a CNOT to systems 1 and 2. This yields</p>
 <div class="math notranslate nohighlight">
-\[
-\begin{aligned}(\mathrm{CNOT} \otimes I)\frac{1}{\sqrt{2}}\left[\alpha \vert 000\rangle + \beta\vert 100\rangle + \alpha\vert 011\rangle + \beta\vert 111\rangle\right] &amp;= \frac{1}{\sqrt{2}}\left[\alpha \vert 000\rangle + \beta\vert 110\rangle + \alpha\vert 011\rangle + \beta\vert 101\rangle\right] .\end{aligned}
-\]</div>
+\[\begin{split}
+\begin{aligned}&amp;(\mathrm{CNOT} \otimes I)\frac{1}{\sqrt{2}}\left[\alpha \vert 000\rangle + \beta\vert 100\rangle + \alpha\vert 011\rangle + \beta\vert 111\rangle\right] \\
+&amp;\quad = \frac{1}{\sqrt{2}}\left[\alpha \vert 000\rangle + \beta\vert 110\rangle + \alpha\vert 011\rangle + \beta\vert 101\rangle\right] .\end{aligned}
+\end{split}\]</div>
 <p><img alt="Teleportation: after the CNOT on systems 1 and 2" src="../_images/teleport-2.png" /></p>
 <p>The next quantum operation involves Alice applying a Hadamard matrix to the state of her first qubit. This is a tricky step as it requires careful consideration and good concentration levels to ensure the operation is implemented correctly. We will now go through this process. Using that</p>
 <div class="math notranslate nohighlight">
@@ -440,11 +441,13 @@
 <p>we implement <span class="math notranslate nohighlight">\(U_H\)</span> on the state of the first system. This yields</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-\begin{aligned}&amp; {(H\otimes I \otimes I) \frac{1}{\sqrt{2}}\left[\alpha \vert 000\rangle + \beta\vert 110\rangle + \alpha\vert 011\rangle + \beta\vert 101\rangle\right] = }\\
-&amp; \frac{1}{\sqrt{2}}\left[\alpha \left(\frac{1}{\sqrt{2}}(\vert 0\rangle+\vert 1\rangle)\right)\vert 00\rangle + \beta \left(\frac{1}{\sqrt{2}}(\vert 0\rangle-\vert 1\rangle)\right) \vert 10\rangle + \alpha \left(\frac{1}{\sqrt{2}}(\vert 0\rangle+\vert 1\rangle)\right)\vert 11\rangle + \beta \left(\frac{1}{\sqrt{2}}(\vert 0\rangle-\vert 1\rangle)\right) \vert 01\rangle\right] \\
+\begin{aligned}&amp; {(H\otimes I \otimes I) \frac{1}{\sqrt{2}}\left[\alpha \vert 000\rangle + \beta\vert 110\rangle + \alpha\vert 011\rangle + \beta\vert 101\rangle\right] }\\
+&amp; \quad = \quad \frac{1}{\sqrt{2}}\Big[\alpha \left(\frac{1}{\sqrt{2}}(\vert 0\rangle+\vert 1\rangle)\right)\vert 00\rangle + \beta \left(\frac{1}{\sqrt{2}}(\vert 0\rangle-\vert 1\rangle)\right) \vert 10\rangle \\
+&amp; \quad \qquad \qquad + \alpha \left(\frac{1}{\sqrt{2}}(\vert 0\rangle+\vert 1\rangle)\right)\vert 11\rangle + \beta \left(\frac{1}{\sqrt{2}}(\vert 0\rangle-\vert 1\rangle)\right) \vert 01\rangle\Big] \\
 &amp; \quad = \quad \frac{1}{{2}}\left[\alpha (\vert 000\rangle+\vert 100\rangle) + \beta (\vert 010\rangle-\vert 110\rangle) + \alpha (\vert 011\rangle+\vert 111\rangle) + \beta(\vert 001\rangle-\vert 101\rangle) \right] \\
 &amp; \quad = \quad \frac{1}{{2}}\left[\alpha \vert 000\rangle+\alpha \vert 100\rangle + \beta \vert 010\rangle-\beta\vert 110\rangle + \alpha \vert 011\rangle+\alpha\vert 111\rangle + \beta\vert 001\rangle-\beta\vert 101\rangle \right] \\
-&amp; \quad = \quad \frac{1}{{2}}\left[\vert 00\rangle \otimes (\alpha\vert 0\rangle+\beta \vert 1\rangle) + \vert 01\rangle\otimes (\alpha \vert 1\rangle +\beta\vert 0\rangle) + \vert 10\rangle\otimes (\alpha \vert 0\rangle-\beta \vert 1\rangle) + \vert 11\rangle\otimes (\alpha\vert 1\rangle - \beta\vert 0\rangle) \right]\end{aligned}
+&amp; \quad = \quad \frac{1}{{2}}\Big[\vert 00\rangle \otimes (\alpha\vert 0\rangle+\beta \vert 1\rangle) + \vert 01\rangle\otimes (\alpha \vert 1\rangle +\beta\vert 0\rangle) \\
+&amp; \quad \qquad \qquad + \vert 10\rangle\otimes (\alpha \vert 0\rangle-\beta \vert 1\rangle) + \vert 11\rangle\otimes (\alpha\vert 1\rangle - \beta\vert 0\rangle) \Big]\end{aligned}
 \end{split}\]</div>
 <p><img alt="Teleportation: just before measurement" src="../_images/teleport-3.png" /></p>
 <p>So, here we are: Pre-measurement, the state of the quantum system (up to pre-factor 1/2) is given by</p>

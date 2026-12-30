@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>Quantum algorithms</title>
+<title>Quantum Algorithms</title>
 <style type="text/css">
 /**
  * reveal.js 5.2.0
@@ -7230,6 +7230,11 @@ main { height: 100%; }
 .reveal .jp-RenderedHTMLCommon :is(td, th) { padding: 7px 15px; text-align: center; max-width: none; }
 .reveal .jp-RenderedHTMLCommon :is(td, th):first-child { text-align: left; }
 .reveal .jp-RenderedHTMLCommon tbody tr { background: none; border-bottom: 1px solid #d9dde3; }
+.reveal .celltag_compact .highlight pre, .reveal .celltag_compact .jp-RenderedText pre { font-size: 16px; }
+.reveal .jp-RenderedHTMLCommon h2 small { font-size: .5em; font-weight: 400; color: #636a76; margin-left: .5em; }
+.reveal .fit table { font-size: .83em !important; }
+.reveal .jp-InputArea-editor pre { white-space: pre-wrap; }
+.reveal .celltag_compact .jp-RenderedImage img { max-height: 290px; }
 </style>
 <script>
 window.MathJax = {
@@ -7250,7 +7255,7 @@ window.MathJax = {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Quantum-algorithms">Quantum algorithms<a class="anchor-link" href="#Quantum-algorithms">¶</a></h1><p>Lecture 12</p>
+<h1 id="Quantum-Algorithms">Quantum Algorithms<a class="anchor-link" href="#Quantum-Algorithms">¶</a></h1><p>Lecture 12</p>
 <p class="byline">Dr Colin Wilmott · Nottingham Trent University<br/>MATH44021 Quantum Computing &amp; Cryptography</p>
 </div>
 </div>
@@ -7262,61 +7267,140 @@ window.MathJax = {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Quantum-parallelism">Quantum parallelism<a class="anchor-link" href="#Quantum-parallelism">¶</a></h2><p>A quantum computer computes $f$ with a unitary $U_f:\vert x\rangle\vert 0\rangle\mapsto\vert x\rangle\vert f(x)\rangle$.</p>
+<h2 id="What-is-a-quantum-algorithm?">What is a quantum algorithm?<a class="anchor-link" href="#What-is-a-quantum-algorithm?">¶</a></h2><p>What is a quantum algorithm? A quantum algorithm is a procedure uniquely represented by a quantum circuit, i.e., a sequence of gates on a qubit register.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-02">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Being linear, it acts on every term of a superposition at once:</p>
-<p>$$U_f\left(\frac{1}{\sqrt{2^n}}\sum_{x=0}^{2^n-1}\vert x\rangle\vert 0\rangle\right)=\frac{1}{\sqrt{2^n}}\sum_{x=0}^{2^n-1}\vert x\rangle\vert f(x)\rangle$$</p>
+<h2 id="Computing-a-function">Computing a function<a class="anchor-link" href="#Computing-a-function">¶</a></h2><p>Given an input $x$, a typical quantum computer computes $f(x)$ in such a way as</p>
+<p>$$
+U_f : \vert x\rangle\vert 0\rangle \longmapsto \vert x\rangle\vert f(x)\rangle,
+$$</p>
+<p>where $U_f$ is a unitary matrix that implements the function $f$. Suppose $U_f$ acts on the input which is a superposition of many states.</p>
+<p>Since $U_f$ is a linear operator, it acts simultaneously on all the vectors that constitute the superposition. Thus, the output is also a superposition of all the results:</p>
+<p>$$
+U_f : \sum_{x} \vert x\rangle\vert 0\rangle \longmapsto \sum_{x} \vert x\rangle\vert f(x)\rangle.
+$$</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-03">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Preparing-the-superposition">Preparing the superposition<a class="anchor-link" href="#Preparing-the-superposition">¶</a></h2><p>One Hadamard per qubit:</p>
-<p>$$H\vert 0\rangle\otimes H\vert 0\rangle=\tfrac12(\vert 00\rangle+\vert 01\rangle+\vert 10\rangle+\vert 11\rangle)$$</p>
+<h2 id="Quantum-parallelism">Quantum parallelism<a class="anchor-link" href="#Quantum-parallelism">¶</a></h2><p>When the input is a superposition of $n$ states, $U_f$ computes $n$ values $f(x_k)$ ($1 \leq k \leq n$) simultaneously.</p>
+<p>This feature is called <em>quantum parallelism</em> and gives a quantum computer an enormous power.</p>
+<p>A quantum computer is advantageous compared to a classical computer in that it makes use of this quantum parallelism and entanglement.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-04">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>$$H^{\otimes n}\vert 00\cdots0\rangle=\frac{1}{\sqrt{2^n}}\sum_{x=0}^{2^n-1}\vert x\rangle$$</p>
+<h2 id="Preparing-the-superposition">Preparing the superposition<a class="anchor-link" href="#Preparing-the-superposition">¶</a></h2><p>A unitary transformation acts on a superposition of all possible states in most quantum algorithms. This superposition is produced/constructed/prepared through the use of individual Hadamards on qubits.</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-05">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Deutsch's-problem">Deutsch's problem<a class="anchor-link" href="#Deutsch's-problem">¶</a></h2><p>There are four functions $f:\{0,1\}\to\{0,1\}$.</p>
+<h2 id="Preparing-the-superposition-continued">Preparing the superposition <small>continued</small><a class="anchor-link" href="#Preparing-the-superposition-continued">¶</a></h2><p>For example, (and recalling an earlier lecture) for $n = 2$ qubits:</p>
+<p>$$
+\begin{aligned}H\vert 0\rangle \otimes H\vert 0\rangle &amp;= \frac{1}{\sqrt{2}}\bigl(\vert 0\rangle+\vert 1\rangle\bigr) \otimes \frac{1}{\sqrt{2}}\bigl(\vert 0\rangle+\vert 1\rangle\bigr) \\
+&amp;= \tfrac{1}{2}\bigl(\vert 00\rangle + \vert 01\rangle + \vert 10\rangle + \vert 11\rangle\bigr)\end{aligned}
+$$</p>
+<p>(This superposition represents all binary strings of length 2.)</p>
+<p>$$
+= \tfrac{1}{2}\sum_{x=0}^{3} \vert x\rangle
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-06">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Three-qubits">Three qubits<a class="anchor-link" href="#Three-qubits">¶</a></h2><p>For $n = 3$ qubits:</p>
+<p>$$
+\begin{aligned}H\vert 0\rangle \otimes H\vert 0\rangle \otimes H\vert 0\rangle
+&amp;= \frac{1}{\sqrt{2}}\bigl(\vert 0\rangle+\vert 1\rangle\bigr) \otimes \frac{1}{\sqrt{2}}\bigl(\vert 0\rangle+\vert 1\rangle\bigr) \otimes \frac{1}{\sqrt{2}}\bigl(\vert 0\rangle+\vert 1\rangle\bigr) \\
+&amp;= \left(\frac{1}{\sqrt{2}}\right)^3 \bigl(\vert 000\rangle+\vert 001\rangle+\vert 010\rangle+\vert 011\rangle \\
+&amp;\qquad\qquad +\vert 100\rangle+\vert 101\rangle+\vert 110\rangle+\vert 111\rangle\bigr) \quad \text{(binary expansions of } 0\ldots7\text{)} \\
+&amp;= \left(\frac{1}{\sqrt{2}}\right)^3 \sum_{x=0}^{7} \vert x\rangle.\end{aligned}
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-07">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="$n$-qubits">$n$ qubits<a class="anchor-link" href="#$n$-qubits">¶</a></h2><p>$H^{\otimes n}$ on an $n$-qubit state $\vert 00\cdots 0\rangle$:</p>
+<p>$$
+\begin{aligned}&amp;= H\vert 0\rangle \otimes H\vert 0\rangle \otimes \cdots \otimes H\vert 0\rangle \\
+&amp;= \left(\frac{1}{\sqrt{2}}\right)^n \sum_{x=0}^{2^n - 1} \vert x\rangle.\end{aligned}
+$$</p>
+<p>Note this state is a superposition of $2^n$ states, which makes quantum computation exponentially faster than anything classical in a certain kind of computation.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-08">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Using-linearity">Using linearity<a class="anchor-link" href="#Using-linearity">¶</a></h2><p>The linearity of $U_f$ leads to</p>
+<p>$$
+\begin{aligned}U_f \left(\left(\frac{1}{\sqrt{2}}\right)^n \sum_{x=0}^{2^n-1} \vert x\rangle\vert 0\rangle\right)
+&amp;= \frac{1}{\sqrt{2}^n} \sum_{x=0}^{2^n-1} U_f\vert x\rangle\vert 0\rangle \\
+&amp;= \frac{1}{\sqrt{2}^n} \sum_{x=0}^{2^n-1} \vert x\rangle\vert f(x)\rangle,\end{aligned}
+$$</p>
+<p>where the first register is the input and the second register is the function value.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-09">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-Deutsch-Algorithm">The Deutsch Algorithm<a class="anchor-link" href="#The-Deutsch-Algorithm">¶</a></h2><p>The Deutsch algorithm is one of the first quantum algorithms which showed quantum algorithms may be more efficient than their classical counterparts.</p>
+<p>Let $f: \{0,1\} \to \{0,1\}$ be a binary function. The first thing to note is that there are at most 4 possibilities for $f$, namely:</p>
 <table>
 <thead>
 <tr>
 <th style="text-align:center">$x$</th>
-<th style="text-align:center">$f_1$</th>
-<th style="text-align:center">$f_2$</th>
-<th style="text-align:center">$f_3$</th>
-<th style="text-align:center">$f_4$</th>
+<th style="text-align:center">$f_1(x)$</th>
+<th style="text-align:center">$f_2(x)$</th>
+<th style="text-align:center">$f_3(x)$</th>
+<th style="text-align:center">$f_4(x)$</th>
 </tr>
 </thead>
 <tbody>
@@ -7336,104 +7420,215 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
-<p>Is $f$ <strong>constant</strong> ($f_1,f_4$) or <strong>balanced</strong> ($f_2,f_3$)?</p>
-</div>
-</div>
-</div>
-</div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-06">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Classically, this takes two evaluations of $f$. Deutsch needs <strong>one</strong>.</p>
-</div>
-</div>
-</div>
-</div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-07">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="The-circuit">The circuit<a class="anchor-link" href="#The-circuit">¶</a></h2><p>$$U_f:\vert x\rangle\vert y\rangle\mapsto\vert x\rangle\vert y\oplus f(x)\rangle$$</p>
-<img alt="The circuit for the Deutsch algorithm" class="figure" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABVAAAAE1CAYAAAABCMuyAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAaJQAAGiUBh+i34AAAOKNJREFUeJzt3Xl0VOXdB/BfFiQJspSISxGxKFYtKgXUuoBb1YraWlsVrbRu1aoo1NelijtWbdUK2FfErWqptq+0orWtrbXiXmWx4FJBBQUVZJUtCQQy7x8c7kmUIQtJZjL5fM7hnHtn7vPc351cZpLv3Oe5ealUKhUAAAAAAHxBfqYLAAAAAADIVgJUAAAAAIA0BKgAAAAAAGkIUAEAAAAA0hCgAgAAAACkIUAFAAAAAEhDgAoAAAAAkIYAFQAAAAAgDQEqAAAAAEAaAlQAAAAAgDQEqAAAAAAAaQhQAQAAAADSKMx0AQDA5kulUlFRUZHpMqBeioqKIi8vL9NlAADAJglQASAHVFRURElJSabLgHopKyuL4uLiTJcBAACbZAg/AAAAAEAaAlQAAAAAgDQM4QeAHLR48WJDo8k65eXlUVpamukyAACgXgSoAJCDiouLBagAAACNwBB+AAAAAIA0BKgAAAAAAGkIUAEAAAAA0hCgAgAAAACkIUAFAAAAAEhDgAoAAAAAkIYAFQAAAAAgDQEqAAAAAEAaAlQAAAAAgDQEqAAAAAAAaRRmugCADVKpVFRUVGS6jFarqKgo8vLyMl0GAC2Ez+3M89ldO+dp5jlPgVwgQAWyRkVFRZSUlGS6jFarrKwsiouLM10GAC2Ez+3M89ldO+dp5jlPgVxgCD8AAAAAQBoCVAAAAACANAzhB7LW4sWLDfdpQuXl5VFaWprpMgDIET63m57P7s3nPG16zlMgFwlQgaxVXFzsF1wAaCF8btMSOE8BaAhD+AEAAAAA0hCgAgAAAACkIUAFAAAAAEhDgAoAAAAAkIYAFQAAAAAgDQEqAAAAAEAaAlQAAAAAgDQEqAAAAAAAaQhQAQAAAADSEKACAAAAAKQhQAUAAIBWbMGCBZkuASCrCVABAACglXr11VejW7du8dOf/jQWL16c6XIAspIAFQAAAFqhVCoVF198caxZsyZGjhwZZ5xxRqZLAshKAlQAAABohZ544ol48cUXk/Wrr746g9UAZC8BKgAAALQya9eujcsuuyxZP+WUU6Jv374ZrAggewlQAQAAoJW59957Y8aMGRERscUWW8QNN9yQ4YoAspcAFQAAAFqRFStWxDXXXJOsDxkyJL7yla9ksCKA7CZABQAAgFbk1ltvjQULFkRERKdOnWL48OEZrggguwlQAQAAoJWYN29e3Hrrrcn68OHDo3PnzhmsCCD7CVABAACglbj22mujrKwsIiK6d+8eQ4YMyXBFANlPgErOuvDCC+OPf/xjpssAAADICm+//Xbce++9yfrPf/7zKCoqymBFAC2DAJWcNW/evPjZz34WVVVVmS4FAAAg46r/fdSnT584+eSTM1wRQMsgQCVnDR06NN5777148sknM10KAABARj333HPx5z//OVm/5ZZbIj9fJABQF94tyVkHHnhg9OvXL0aOHJnpUgAAADKmqqoqLrnkkmT9qKOOikMPPTSDFQG0LAJUctrQoUPj2WefjenTp2e6FAAAgIx49NFHY9KkSRERkZ+fH7/85S8zXBFAyyJAJaeddNJJsd1227kKFQAAaJVWr14dl19+ebJ+2mmnRa9evTJYEUDLI0Alp7Vp0ybOO++8ePjhh2PBggWZLgcAAKBZjRkzJmbPnh0REcXFxXH99ddnuCKAlkeASs77yU9+Enl5eTFmzJhMlwIAANBsPvvssxgxYkSyftFFF0XXrl0zWBFAy1SY6QJofY466qj46U9/GkcccUSz7G+rrbaKH/zgBzFmzJi4/PLLY4sttmiW/QIAANTFsmXL4vXXX4/JkyfHf//73ygrK4vy8vJYvXp1bLHFFlFcXBwlJSWxyy67RN++faNv377RuXPnWvu96aabYsmSJRER0aVLl7j00kub+lAAcpIAlWb37LPPxmGHHdZsAWpExLBhw+K+++6LRx55JH70ox81234BAAA+b9asWfHYY4/F5MmTY8qUKfHuu+/Wu48dd9wx+vXrF3379o1vf/vbsfvuu9d4fs6cOTFq1Khk/ZprrokOHTpsdu0ArZEAlVahV69ecdhhh8WoUaMEqDRY//7944033qh1uxEjRsQFF1wQERGffPJJ7LXXXlFZWbnJNnl5eTFx4sTYa6+9GqVWAGjtnn322fje974XVVVVm9xuiy22iI8++igZpXT11VfH6NGja+1/wIAB8cQTTzRKrbQO69ati7/97W9x5513xlNPPRWpVGqz+vvggw/igw8+iPHjx8fll18eBx98cJx33nlx3HHHRZs2beLKK6+M1atXR0REz5494+yzz26MwwBolQSoZLWnn346HnzwwZg6dWosXbo0OnXqFH379o2zzjorDj744Hr1NWzYsDj22GPjueeei4MOOqhpCianXXfddbF48eJYunRp3HbbbTFz5syIiNh6661j6NCh0a1bt2jXrl0ccMABSZvS0tK49957o6KiIj755JO44ooroqKiIiIi+vbtG4MHD45tttkmiouL42tf+1pGjgsAclGvXr2Sz+Dp06fHL37xi+S5Y445JgYOHBilpaVRWlpaY4qnQYMGxV577RWrVq2KCRMmxGOPPRYREfn5+XH++edH7969o0OHDrHLLrs0+zHRMi1YsCDuv//+uOuuu+LDDz9Mu90OO+wQffv2jd69e0fnzp2juLg4tthii1izZk1UVFTEZ599FtOmTYspU6bErFmzvtB+4sSJMXHixNhuu+3imGOOiXHjxiXP3XTTTdGmTZsmOT7IBn/4wx/iZz/7WUREHHTQQfHAAw9ktqBGMnPmzDjyyCMjIqJDhw4xbdq0DFfUeglQyUqVlZVxxhlnxLhx4+LEE0+M8ePHR48ePWLmzJlxxRVXxCGHHBJDhw6NkSNH1rnPo48+OnbZZZcYOXKkAJUGOfTQQ5Pl8ePHJwHqVVddFUOGDNlom7Zt28Z3vvOdiIhYu3ZtXHnllclzDz74oNAUAJpIly5d4vjjj4+I9WHqhgC1Y8eOMX78+Gjbtu1G2+2+++7JUOjPPvssCVCPOOKIOl2ZChusW7cubr/99rjqqquSL9Cr22effeLb3/52Mqdply5d6tz30qVLY+rUqTFlypT461//Gs8991zy3Lx58+Kee+5J1r/xjW8k/xcgV61cuTI++OCDiIjYddddM1tMI6qsrEyOq1OnThmtpbUToJKVhgwZEuPGjYsjjjgi/vCHPySP77nnnvH444/HfvvtF6NGjYq2bdvWuJpgU/Ly8uKCCy6IoUOHxqxZs6JHjx5NVT45bu3atfHKK68k63Wdz3fSpElRVlYWERFf/vKXhacA0Eyef/75ZHnAgAFpw9PPqx5KNef8/bR877zzTpx++unx73//u8bjRUVFccopp8R5550Xffv2bXD/X/rSl+Kwww6Lww47LC699NJ466234q677ooHH3wwVqxYUWPbTz/9NKZOnbpZ+wNo7fIzXQB83r/+9a+4++67I2L9ROefV1BQEMOHD4+IiFtvvbVel7Cffvrp0aFDB1cPsFkmT54cK1eujIj1QWhdh/BNnDgxWa7vFBQAQMM15DM4lUrVCF59dlMX69ati1tvvTV69+5dIzzdYYcd4le/+lV88skncd999zV6mPm1r30t7rjjjpgzZ0507dq1xnOzZ8+OfffdN6666qpkTlQA6scVqGSd6667LiLW/xKw//77b3SbY445Jrp27Roff/xxjBgxIsaPH1+nvtu1axdnnnlm3H333XH99de7CyUNUv2PsPpMByFABYDm19Ag9M0334xFixZFxPphk270SG3mzp0bJ510Uo2RShHrR9fdfPPN0a5duyavYcKECfHxxx9HxPoReHl5eVFVVRXr1q2LG264ISZMmBCPPvpoTg1xpvlNnjw5pk2bFvPnz4+SkpLo2rVrHHLIIXWehuLFF1+MVatWRUREv379orS0dJPbv//++/Hee+9FRMR2220Xe+65Z0RELFy4MKZOnRoR69+zN1i4cGH8/e9/T9a7dOkSffr0SdYXLFgQr7/++kafe+edd+LNN9+Md999N9q3bx89e/aMQw45pMZc2em8+eabyf+/nj171jrqddGiRTFlypSIiCgpKYn+/ftHxPph+//6178iIpLh+xser35cbdq0qTHNHE0sBc2sbdu2qVtuuWWjz82ePTsVEamISA0ZMmST/Zx00kmpiEgVFRWlli1bVuf9f/DBB6mCgoLU7bffXp+yaQZlZWXJzz8iUmVlZZkuaaOOPPLIpMaxY8fWqU1lZWVqyy23TNrNnDmziausXUt5vakbP09aAudpbmkpP8833ngjqbFTp06pdevW1and6NGjk3bf/va3m7jKumkpr3k2aa7XbMaMGakddtihxr569OiRmjhxYpPsb2PKyspSXbt2TfZ/3nnnpSZNmpTq1atXjbq22mqr1OTJk5u0Dudp7lm3bl3q7rvvTnXr1q3Gz3fDv/z8/NS3vvWt1BtvvFFrX7vuumvS7p///Get21977bXJ9qeeemry+JNPPrnRWj7/75hjjqnR34QJE77w3KxZs1LHHnvsRtt37NgxNWLEiFRFRcUm6zzttNOSNjfccEOtx/XUU08l2++8887J44sWLarTcW211Va17oPGYwg/WeWZZ55Jlnv37r3Jbb/+9a9HRERFRUU8++yzdd5H9+7d47vf/W7ccccdUVVV1aA6ab3Wrl0bL730UrJe16tYJk2aVGPYf8+ePZuiPADgc6qPAOnfv3/k59ftTyAjR6iradOmRf/+/WPOnDnJY0OGDInp06c3681rR40alVz9tuWWW8Y111wT/fr1i8mTJ8eVV14ZBQUFEbH+qrdDDjkkXnjhhWarjZZt5cqVceSRR8bZZ58dc+fO3eg2VVVV8dRTT0Xv3r3jvvvua+YKN89HH30UBx10UPz5z3/e6PPLli2Lq666Kg466KD47LPPmrc4soYh/GSV6pfd77DDDpvctnv37sny5MmTkzud18WwYcPiwAMPjCeeeCKOO+64etdJ61V9/tPtttvO/KcAkOXMf0pTmjFjRhx++OGxcOHCiIgoLCyMhx56KE4++eRmrWPhwoVx0003JeuXXXZZbL311hER0bZt2xgxYkQccMABcfzxx0d5eXmsWLEiBg4cGM8880zss88+zVorLcu6devimGOOqXFTvb333jtOPvnk2GmnnaKsrCwmTZoUDz74YCxevDjWrVsXZ511VmyxxRYxePDgJq1tzz33jHvvvTciIl544YV48MEHI2L9dIA//elPk+26deuWto/ly5fHD3/4w5g7d2506tQpzjjjjNhnn32iuLg43nvvvfjtb38b//nPfyIi4tVXX43vfOc78eyzz9b5y7iG2HLLLZPj+vjjj5N7wxQXF8cdd9yRbFfXGyLSOASoZJUZM2Yky507d97kttXnSXnnnXfqtZ8DDjgg9t577xg5cqQAlXppaBAqQAWA5tfQINT8p9TFnDlzaoSnbdu2jfHjx8cxxxzT7LXccMMNsXz58ohY/yV/9fBog29961vxj3/8I44++uhYvnx5rFy5Mo466qh4/vnn42tf+1pzl0wL8ctf/rJGeHrhhRfGyJEjIy8vL3ls0KBBMXTo0PjWt74V//3vfyMi4vzzz4+DDjqo1gujNke3bt3izDPPTNY3BKiff3xTNnxG7LzzzvGXv/zlCxfIXHjhhXH22WfHb37zm2T7O++8M4YMGdIYh7BRbdu2Tep/6623kgC1+uM0PwEqWWX27NnJcseOHTe5bfXnNwxVqY+hQ4fGqaeeGq+//noyHUBjSaVSUVFR0ah9tgbl5eWZLqFWDQlCGzrsv7m1hNef9Pz8aImcty1bS/j5vfXWW0m41alTp1qniNqg+uf9gAEDmvRKo83REn4GmdZUr9GaNWvi2GOPTYYzFxYWxp/+9KcYOHBgk+xvU95777248847k/URI0akvWHVgQceGE899VR885vfjLKysliyZEkMHDgw3njjjSa7wa7ztPkVFRXVCDgbauXKlfHLX/4yWb/wwgtj1KhRG912hx12iBdffDH69esXs2fPjhUrVsQtt9xS44rJbLXlllvGSy+9lFy1XV1hYWHcf//9UV5eHr///e8jIuKWW26Jc889N5kWg9ZBgEpWWbZsWbJc213uqj+/4Rfj+jj22GMjPz8//vKXvzR6gFpRURElJSWN2ieZ9/kgdOjQoXHRRRfV2i6VSkVZWVlEZPf8p7Xd/RKgsXnfoalVD0KXL19e54BozZo1yXK2fvEZ4f9QJo0YMSKmT58eEevvdj9u3LiMhKcREVdccUWsXbs2ItYPXT7ttNM2uf1+++0XEyZMiGOOOSbWrFkTc+bMiUsuuSTGjh3bJPU5T5tfWVlZFBcXb3Y/v//975M5P4uKimL48OGb3L5z585x0UUXxQUXXBAREffff3/ccsstUVRUtNm1NKWzzjpro+FpdcOHD08C1Dlz5sS//vWvOPzww5ujPLKEAJWssmFuyYiINm3abHLb6gFqQ77V/P3vfx+pVCq+973v1bstrVP1+U+33XbbuOeee+rU7qGHHopHH300IrL7jzAAyDXVA9RzzjmnTgFXVVVVnHDCCcm6z24+b+rUqTXmGx0+fHicdNJJGanl1VdfTX7PjFg/3LouV8Udfvjhceutt8aFF14YERF33313fP/73xcIUcO//vWvZPmUU06pNWSMiDj99NPjyiuvjGXLlkVZWVn8+9//zvr30fPOO6/WbXr16hWHHHJIcgPrF154wf+XVkaASlZZvXp1srxu3bpNbltVVZUsb/jGtT5Gjx4dRx55ZOy22271bkvr9Pnh+3Wd32rkyJE12gEATe/z85+eeeaZ0bdv31rb/ec//0muQDX/KZ+3Zs2aOO2005K/VfbYY4+46qqrMlJLKpWKiy++OFk/5JBD4qijjqpz+/PPPz/++Mc/JvNbnnXWWU06lJ+WZ9KkScnyvvvuW6c27dq1iz322CNefPHFiIh47bXXsvpvoDZt2sROO+1Up2333HPPJEDdcGMpWg8BKlmluLg4+YW1+tCpjan+fH2Hy//jH/+It956K2677bb6F1kHRUVFyZBt6q68vDyrh/g0ZP7TNWvWxCuvvFLvdpmwePHiRhnqQ2Zk+/8f2BjvOy1btr/vVJ//tGPHjnWesqmlzH8a4f9QXTT2eTpixIh44403IiKioKAgHnjggVqnHmsqTzzxRBJSRayfl7E+817m5+fHfffdF3vuuWeUlZU12VB+52nza6wh8wsWLEiWu3fvXud23bt3T87Nhky315y23377Or/P77jjjsny4sWLm6gispUAlazSrl27ZB7U6lejbkz1ALV9+/b12s/tt98eu+22WxxxxBH1L7IO8vLy/JKQYxp6I6hJkya1iPlPI9Z/geG8BZqT9x2aUvUgtH///nX+A7n63aaz+YvPCP+HmtuMGTNqDN2//PLLo0+fPhmpZe3atXHZZZcl66ecckqdrrD+vJ122iluvvnmGkP5f/SjH8X+++/faLU6T1uuFStWJMvbbrttndtV37b6fU6yUX2+YNlqq62S5eXLlzdFOWSx7P06lVapa9euyXJtd7FfunRpsty5c+c672PGjBnx97//PYYNG9Yodyakdfj8/Kdf/epX69SuIVetAgCbr/pn8EEHHVSnNqlUKl544YVk3Wc31f36179Ohu736tUrY0P3IyLuvffemDFjRkSsvzfEz3/+8wb3df7558eAAQOS9XR3Waf1qX6h0qefflrndtW37dixY6PW1NjmzZtX520/+eSTZDnbj4vGJ0Alq/To0SNZrj5cYGOWLFmSLO+yyy513sfIkSOjc+fOMXjw4PoXSKvVkD/CIlrWVSwAkCs+P/9pXT+D33jjjWRYpvlPqW7lypXx4IMPJutXX311xobur1ixIq655ppk/YILLqgxtLi+8vPz4/rrr0/W//SnP9UrVCJ3Vb9p1Icffljndh988EGy3KVLl01uW/3eJumsWrWqzvuur3nz5kVlZWWdtq3+GlS/GnVjMn1cND4BKlmld+/eyXJtb9Bz585Nlut6NeDSpUvjoYceirPPPtswEuqlIVeSrl27Nl5++eV6twMANk/1+U87dOhQ5/lPq3/xme3zn9K8fve73yXDmbfddts47rjjMlbLrbfemlxs0qlTp7jiiis2u88BAwbE7rvvHhHrf4e99957N7tPWr699947Wa5+X4dNWbVqVTJPcETEPvvs84Vtqo8g/fjjj2vt87///W+d9t0QVVVVMX369Dpt+9prryXLG5u+I5uOi8bnNwKySv/+/ZPl6m+6G1P9+X79+tWp/7vvvjsqKyvj/PPPb1iBtEqfn/+0rlegTpo0KflWMdvnPwWAXFL9i88DDzwwCgoK6t3OF59skEql4s4770zWf/zjH0ebNm0yUsu8efPi1ltvTdaHDx9er+nM0snLy4tzzz03WR87dmysXbt2s/ulZTvssMOS5YcffrhOw/jvv//+ZN7Tdu3axTe+8Y0vbFN9BOlbb721yf4qKytj6tSpdS25QUaPHl3rNi+99FJMnjw5Wa+eXWxQn+OKiPj3v/9dxwrJBgJUssq+++6bDBOoHlhtzKRJkyJi/aXz++23X619r127Nn7961/HCSecUGOuVahN9flPt9lmm9htt93q1M7wfQDIjIYEoQ0d9k/ue/nll5Mr1AoKCuLss8/OWC3XXnttcoPS7t27x5AhQxqt78GDB0e7du0iYv3Vc3/+858brW9apkGDBsWXvvSliFh/k+frrrtuk9svWrQobrvttmT9jDPOiKKioi9sVz1ovO+++2LRokVp+/zFL35RY+7RdDacuxE1b35VF4888kjMnDkz7fPr1q2rMc1Fjx49NnpRTfXjevHFFzeZaTz99NPx5JNP1lpb9eNatWpVnaYGoGkIUMkqhYWFcfLJJ0dExOuvvx6zZ8/e6HaTJk2Kd999NyIizjnnnDp9Azx+/Pj46KOPYtiwYY1WL61DQ+c/dRULADS/hgahb731VvJHvPlPqW7cuHHJ8re//e3YfvvtM1LH22+/XWNo/c9//vONhlMN1bFjxzj11FOT9d/+9reN1jctU7t27eJnP/tZsj5mzJg455xzkpupVTdr1qzYf//9k6n4OnToEJdccslG+z3yyCOTGzovXbo0TjzxxC8MeV+3bl3cdtttMWLEiNhmm21qrbX6RS7Tp0+vcc+U2lRWVsaAAQNqXGG6QXl5eXz3u9+Nf/zjH8ljl1122UaneOnbt2+NuVF/+MMfbrTPxx9/PE499dQ6HVf37t2jpKQkqbO2C81oOoWZLgA+79JLL437778/VqxYETfffHOMHTv2C9vcc889EbF+WPSll15ap35HjhwZBxxwQI15XGBTysrK4v3334/77rsveay0tDRWrlwZW2655UbbpFKpWL58ebzyyivxzDPPJI+XlJTE6tWro23btk1eNwC0RlVVVbFkyZIYN25cMv9pxPrP4LVr10Zh4cb/9KmsrIz58+fHTTfdlDy27bbbxqJFi2KrrbYyDyo15j086aSTMlbHz372s+Tqsz59+iQXnjSmk046Kfn7a8OIP1q3iy++OP7xj38kf9vcfffd8fLLL8egQYOiR48eUVZWFpMnT45HHnkkGbqfl5cXY8eOjW7dum20zz59+sTpp58e999/f0REPPvss7H77rvHgAED4qtf/Wp88skn8eqrr8asWbNi6623jssuuywuuuiiTda56667xrbbbhvz58+PFStWxD777BPf//73Iy8vL7785S/HBRdcsNF2e+21V3zlK1+JCRMmxIABA+KUU06J/fffP4qLi2PmzJkxbty4eO+995Ltv/nNb8aPf/zjjfbVoUOHuPHGG5Or1GfNmhX77bdfDBgwIHr16hWrVq2K119/PaZOnRr5+fnxwAMPxA9/+MNNHldeXl4cfPDB8de//jUi1n+JM3jw4OjUqVOsXLkyfvWrX22yPY0oBc2sbdu2qVtuuWWT2zz00EOpgoKCVEFBQervf/97jef+9re/pQoKClLt2rVLvfTSS3Xa5yuvvJKKiNSjjz7a4LppemVlZamISP6VlZVlpI4LL7wwlZeXV6OWz//Ly8tLHX300TXa7bHHHrW2y8/PT912220ZOa7Py5bXm8bh50lL4DzNLdny81y6dGlqyy233OTnb0SkCgoKUs8880zS7q9//WuqoKCg1nYlJSWpioqKjBzb52XLa96SbO5rVlFRkWrTpk3S/r333muiSjdt4sSJNY6j+rncmD777LMa+/n000/r3YfzNPesWrUqNXDgwFrfLyMi1aZNm9RDDz1Ua5+ffvppas8999xkXx06dEj985//TD3wwAPJY6eeemraPidMmLDRfrp37552u379+qUWLVqU2m233Wo9tv79+6eWL1++yeNat25d6vjjj6/1b8KRI0em3nnnneSxnXfeOW2f77//fqpdu3Yb7euTTz6p9bWmcbgClaw0ePDg6NKlS/zP//xPDBw4ME488cT46le/Gm+99VY89thj0bt377jrrrvqfPOo22+/Pbp37x7f/e53m7hycsGQIUPi2GOPrXW7nXfeucb6PffcU+t8O3l5ea6CBoBG1L59+3jiiSc2OqS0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yCHRuXPn2G677Tba/qyzzor9998/xo8fH6+++mpERHzpS1+KE044Ib72ta/FgAEDmuU4AACAzMlL1XZJBgCQ9crLy6OkpCRZLysri+Li4gxWlH2ee+65OPjggyMi4stf/nLMmTMnCgoK6tR27dq1sf3220e7du3i+eefj65duzZhpbnLeQoAQEtkDlQAoFV4/vnnk+VvfvObdQ5PIyIKCwsjlUrFpZdeKjwFAIBWRoAKALQKEydOTJY3XIlaVzNmzIgFCxbEkUce2bhFAQAAWU+ACgDkvDVr1sQrr7ySrNc3QJ04cWJ07949dtxxx8YtDAAAyHoCVAAg57322mtRXl4eERE77LBDfOUrX6lX+4kTJ9Y7dAUAAHKDABUAyHmbM3w/ouYNqAAAgNZFgAoA5LzNnf903rx5AlQAAGilBKgAQE6rrKzcrPlPn3vuudhxxx3NfwoAAK2UABUAyGmvvfZalJWVRUREt27dzH8KAADUiwAVAMhp5j8FAAA2R2GmCwAAaErPPfdcslzfIHTmzJnxySefNChA/fDDD+PKK6+MiIitt946rr/++mjXrl29+wEAADLLFagAQM6qrKyMl19+OVmvbxA6ceLE2HHHHaN79+71ardkyZI48MADY4899oiTTz45fvvb38YNN9xQrz4AAIDs4ApUACBnTZo0KVatWhUR6+c/7dGjR73aN3T+01/96lfx0UcfxQ9/+MMYPHhwLFy4MEpLS+vdDwAAkHkCVAAgZzXG/Kc33nhjvds9+uijsf3228e2224bo0ePjqlTp8agQYPq3Q8AAJB5AlQAIGdVH77fv3//erV98803Y968efHNb36zXu0WLVoUM2fOjOOOOy4iInbbbbfYbbfd6tUHAACQPcyBCgDkrBkzZiTLe++9d73aPvzww7HPPvtE165d69VuypQpERHx9a9/vV7tAACA7OQKVAAgZ1VWVibLPXv2rHO7ZcuWxZgxY+J///d/69xm5cqVsXbt2nj11VcjIqJHjx7x2WefRUFBQbRv377uRQMAAFklL5VKpTJdBACwecrLy6OkpCRZLysri+Li4gxWlB369+8fL774YuTn58fatWsjLy+vTu3OPffceOWVV2Lq1KmRn1/7gJ3KysrYf//9o7KyMmbNmhUrVqyIPfbYI/Lz86OkpCReeumlOu87lzlPAQBoiVyBCgDkrP322y9efPHFqKqqivnz58d2221Xa5vHHnssHnjggXjttdfqFJ5GRLRp0yYmTZoUERG77757zJ8/P6ZPn75ZtQMAANnBHKgAQM76yU9+EgUFBRERMWHChFq3f+qpp2Lw4MHxm9/8JvbYY49676+8vDxmzpwZvXv3rndbAAAgOwlQAYCc1aNHj7jpppsiIuKqq66K9957b6PbrVq1Kq6++ur43ve+F2PGjIlBgwY1aH9vvPFGrFu3ToAKAAA5xBB+ACCnXXLJJbFmzZq49tprY++9945hw4bFoYceGu3bt4+PP/44/vnPf8YjjzwS2223XTz//PPRt2/fBu/rP//5T0REfP3rX2+k6gEAgExzEykAyAFuzlO7adOmxZgxY+KJJ56I+fPnRyqVig4dOsRBBx0UP/jBD+KEE06o85yn6Zx33nkxZsyYmD59eoOmAMh1zlMAAFoiASoA5ADBVP2sXr061qxZE+3bt2/Ufg844ICYMmVKrFy5MgoLDfT5POcpAAAtkd/sAYBWp23bttG2bdtG7bOqqiqmTZsWvXr1Ep4CAEAOcRMpAIBGMGPGjFi1alX06dMn06UAAACNSIAKANAIpkyZEhGxWTehAgAAso8AFQCgEWwIUA8//PAMVwIAADQmASoAQCOYMmVK7LLLLtGjR49MlwIAADQiASoAQAN8+umnMXz48Jg6dWpUVVXF66+/Hscff3ymywIAABqZW8QCADTAxRdfHOPGjYslS5bEqaeeGmvXro3zzz8/02UBAACNTIAKANAA7dq1i1133TUuuuiiGDJkSNx8882x/fbbZ7osAACgkeWlUqlUposAADZPeXl5lJSUJOtlZWVRXFycwYpy38qVK+PWW2+N2bNnx1FHHRWDBg3KdElZz3kKAEBLJEAFgBwgmKIlcJ4CANASuYkUAAAAAEAaAlQAAAAAgDQEqAAAAAAAaQhQAQAAAADSEKACAAAAAKQhQAUAAAAASKMw0wUAbJBKpaKioiLTZbRaRUVFkZeXl+kyAAAAIKsIUIGsUVFRESUlJZkuo9UqKyuL4uLiTJcBAAAAWcUQfgAAAACANASoAAAAAABpGMIPZK3FixcbUt6EysvLo7S0NNNlAAAAQFYToAJZq7i4WIAKAAAAZJQh/AAAAAAAaQhQAQAAAADSEKACAAAAAKQhQAUAAAAASEOACgAAAACQhgAVAAAAACANASoAAAAAQBoCVAAAAACANASoAAAAAABpCFABAAAAANIQoAIAAAAApCFABQAAAABIQ4AKAAAAAJCGABUAAAAAIA0BKgAAAABAGgJUAAAAAIA0BKgAAAAAAGkIUAEAAAAA0hCgAgAAAACkIUAFAAAAAEhDgErO+vDDD2PVqlWZLgMAAACAFkyASs467rjj4oILLsh0GQAAAAC0YAJUctaJJ54YDz/8cHz66aeZLgUAAACAFkqASs4655xzIj8/P+68885MlwIAAABACyVAJWd17tw5Bg8eHHfddVesXr060+UAAAAA0AIJUMlpQ4cOjQULFsTDDz+c6VIAAAAAaIEEqOS03XffPY444ogYNWpUpksBAAAAoAUSoJLzhg0bFtOmTYtnn30206UAAAAA0MIIUGl2kyZNipUrVzbb/r71rW/FrrvuGiNHjmy2fQIAAACQGwSoNLvDDjss7r///mbbX15eXlx44YXx5JNPxnvvvdds+wUAAACg5SvMdAG0PmvWrIk1a9Y06z5/9KMfxfDhw2P06NExevToZt03uePpp5+ODz/8sNbt9t9//9h9990jImLdunUxbty4qKys3GSbvLy8+N73vhedOnVqjFIBAACARiJApcVYu3ZtPPbYY/Hd7343Cgvrd+qWlJTEj3/847jzzjtjxIgR0bFjxyaqklx24403xqxZs2Lp0qWxYsWKGs/l5+fHVlttFe3atYsbbrghCVA//vjjuOGGG6KioiIWLlwYq1evrtFuiy22iC5dukRxcXEcfPDBAlQAAADIMobw0yK8++67cfjhh8eJJ54Y8+fPb1AfQ4YMiYqKirjvvvsauTpai2effTY+/PDDWL58eRx77LHJ48cee2ysXLkyPv3005g1a1accsopyXM77LBDvPvuuzF37txYsWJFdO7cOXnu5ptvjvLy8vjoo4/i3XffjZ122qlZjwcAAAConStQyTrl5eXxwQcfxOLFi2Pq1Knxz3/+M/7yl79EVVXVZvXbrVu3OP744+OOO+6IoUOHRkFBQSNVTGv0/vvvJ8vnnntuFBcX19pm6dKlsWTJkoiIKCwsjPPOOy/y832PBQAAANnMX+5knWeeeSZ23333OPTQQ2Ps2LHRq1evOOCAAxql72HDhsUHH3wQjz/+eKP0R+u0cOHCePvttyNifRB64IEH1qndxIkTk+W+fftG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" width="860"/>
+<p>$f_1(x)$ and $f_4(x)$ are called <em>constant</em> functions, while $f_2(x)$ and $f_3(x)$ are called <em>balanced</em> functions.</p>
 </div>
 </div>
 </div>
 </div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-08">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Working-through-it">Working through it<a class="anchor-link" href="#Working-through-it">¶</a></h2><p><strong>After the first Hadamards:</strong> $\tfrac{1}{\sqrt2}(\vert 0\rangle+\vert 1\rangle)\otimes\tfrac{1}{\sqrt2}(\vert 0\rangle-\vert 1\rangle)$</p>
-</div>
-</div>
-</div>
-</div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-09">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>After $U_f$:</strong></p>
-<p>$$\left(\frac{(-1)^{f(0)}\vert 0\rangle+(-1)^{f(1)}\vert 1\rangle}{\sqrt2}\right)\left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt2}\right)$$</p>
-</div>
-</div>
-</div>
-</div></div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-10">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Taking out a global factor $(-1)^{f(0)}$, the first qubit is $\dfrac{\vert 0\rangle+(-1)^{f(0)\oplus f(1)}\vert 1\rangle}{\sqrt2}$.</p>
+<h2 id="One-evaluation-instead-of-two">One evaluation instead of two<a class="anchor-link" href="#One-evaluation-instead-of-two">¶</a></h2><p>If we only have classical resources, we need to evaluate $f$ twice in order to determine whether or not we have a constant function or balanced function.</p>
+<p>On the other hand, Deutsch’s algorithm answers this problem with only one evaluation. How is this possible?</p>
+<p>Does this show that quantum resources are more powerful than classical resources?</p>
+<p>The trick is to apply the Hadamard matrix to the initial state $\vert 0\rangle\vert 1\rangle$ and then use the function</p>
+<p>$$
+\vert x\rangle\vert y\rangle \xrightarrow{U_f} \vert x\rangle\vert y \oplus f(x)\rangle
+\quad \text{(where $\oplus$ is addition mod 2)}
+$$</p>
+<p>with a Hadamard followed on the 1st system. In circuit form, this is:</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-11">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="The-answer">The answer<a class="anchor-link" href="#The-answer">¶</a></h2><p>The last Hadamard turns the phase into something we can measure.</p>
+<h2 id="The-Deutsch-circuit">The Deutsch circuit<a class="anchor-link" href="#The-Deutsch-circuit">¶</a></h2><img alt="The circuit for the Deutsch algorithm" class="figure" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABVAAAAE1CAYAAAABCMuyAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAaJQAAGiUBh+i34AAAOKNJREFUeJzt3Xl0VOXdB/BfFiQJspSISxGxKFYtKgXUuoBb1YraWlsVrbRu1aoo1NelijtWbdUK2FfErWqptq+0orWtrbXiXmWx4FJBBQUVZJUtCQQy7x8c7kmUIQtJZjL5fM7hnHtn7vPc351cZpLv3Oe5ealUKhUAAAAAAHxBfqYLAAAAAADIVgJUAAAAAIA0BKgAAAAAAGkIUAEAAAAA0hCgAgAAAACkIUAFAAAAAEhDgAoAAAAAkIYAFQAAAAAgDQEqAAAAAEAaAlQAAAAAgDQEqAAAAAAAaQhQAQAAAADSKMx0AQDA5kulUlFRUZHpMqBeioqKIi8vL9NlAADAJglQASAHVFRURElJSabLgHopKyuL4uLiTJcBAACbZAg/AAAAAEAaAlQAAAAAgDQM4QeAHLR48WJDo8k65eXlUVpamukyAACgXgSoAJCDiouLBagAAACNwBB+AAAAAIA0BKgAAAAAAGkIUAEAAAAA0hCgAgAAAACkIUAFAAAAAEhDgAoAAAAAkIYAFQAAAAAgDQEqAAAAAEAaAlQAAAAAgDQEqAAAAAAAaRRmugCADVKpVFRUVGS6jFarqKgo8vLyMl0GAC2Ez+3M89ldO+dp5jlPgVwgQAWyRkVFRZSUlGS6jFarrKwsiouLM10GAC2Ez+3M89ldO+dp5jlPgVxgCD8AAAAAQBoCVAAAAACANAzhB7LW4sWLDfdpQuXl5VFaWprpMgDIET63m57P7s3nPG16zlMgFwlQgaxVXFzsF1wAaCF8btMSOE8BaAhD+AEAAAAA0hCgAgAAAACkIUAFAAAAAEhDgAoAAAAAkIYAFQAAAAAgDQEqAAAAAEAaAlQAAAAAgDQEqAAAAAAAaQhQAQAAAADSEKACAAAAAKQhQAUAAIBWbMGCBZkuASCrCVABAACglXr11VejW7du8dOf/jQWL16c6XIAspIAFQAAAFqhVCoVF198caxZsyZGjhwZZ5xxRqZLAshKAlQAAABohZ544ol48cUXk/Wrr746g9UAZC8BKgAAALQya9eujcsuuyxZP+WUU6Jv374ZrAggewlQAQAAoJW59957Y8aMGRERscUWW8QNN9yQ4YoAspcAFQAAAFqRFStWxDXXXJOsDxkyJL7yla9ksCKA7CZABQAAgFbk1ltvjQULFkRERKdOnWL48OEZrggguwlQAQAAoJWYN29e3Hrrrcn68OHDo3PnzhmsCCD7CVABAACglbj22mujrKwsIiK6d+8eQ4YMyXBFANlPgErOuvDCC+OPf/xjpssAAADICm+//Xbce++9yfrPf/7zKCoqymBFAC2DAJWcNW/evPjZz34WVVVVmS4FAAAg46r/fdSnT584+eSTM1wRQMsgQCVnDR06NN5777148sknM10KAABARj333HPx5z//OVm/5ZZbIj9fJABQF94tyVkHHnhg9OvXL0aOHJnpUgAAADKmqqoqLrnkkmT9qKOOikMPPTSDFQG0LAJUctrQoUPj2WefjenTp2e6FAAAgIx49NFHY9KkSRERkZ+fH7/85S8zXBFAyyJAJaeddNJJsd1227kKFQAAaJVWr14dl19+ebJ+2mmnRa9evTJYEUDLI0Alp7Vp0ybOO++8ePjhh2PBggWZLgcAAKBZjRkzJmbPnh0REcXFxXH99ddnuCKAlkeASs77yU9+Enl5eTFmzJhMlwIAANBsPvvssxgxYkSyftFFF0XXrl0zWBFAy1SY6QJofY466qj46U9/GkcccUSz7G+rrbaKH/zgBzFmzJi4/PLLY4sttmiW/QIAANTFsmXL4vXXX4/JkyfHf//73ygrK4vy8vJYvXp1bLHFFlFcXBwlJSWxyy67RN++faNv377RuXPnWvu96aabYsmSJRER0aVLl7j00kub+lAAcpIAlWb37LPPxmGHHdZsAWpExLBhw+K+++6LRx55JH70ox81234BAAA+b9asWfHYY4/F5MmTY8qUKfHuu+/Wu48dd9wx+vXrF3379o1vf/vbsfvuu9d4fs6cOTFq1Khk/ZprrokOHTpsdu0ArZEAlVahV69ecdhhh8WoUaMEqDRY//7944033qh1uxEjRsQFF1wQERGffPJJ7LXXXlFZWbnJNnl5eTFx4sTYa6+9GqVWAGjtnn322fje974XVVVVm9xuiy22iI8++igZpXT11VfH6NGja+1/wIAB8cQTTzRKrbQO69ati7/97W9x5513xlNPPRWpVGqz+vvggw/igw8+iPHjx8fll18eBx98cJx33nlx3HHHRZs2beLKK6+M1atXR0REz5494+yzz26MwwBolQSoZLWnn346HnzwwZg6dWosXbo0OnXqFH379o2zzjorDj744Hr1NWzYsDj22GPjueeei4MOOqhpCianXXfddbF48eJYunRp3HbbbTFz5syIiNh6661j6NCh0a1bt2jXrl0ccMABSZvS0tK49957o6KiIj755JO44ooroqKiIiIi+vbtG4MHD45tttkmiouL42tf+1pGjgsAclGvXr2Sz+Dp06fHL37xi+S5Y445JgYOHBilpaVRWlpaY4qnQYMGxV577RWrVq2KCRMmxGOPPRYREfn5+XH++edH7969o0OHDrHLLrs0+zHRMi1YsCDuv//+uOuuu+LDDz9Mu90OO+wQffv2jd69e0fnzp2juLg4tthii1izZk1UVFTEZ599FtOmTYspU6bErFmzvtB+4sSJMXHixNhuu+3imGOOiXHjxiXP3XTTTdGmTZsmOT7IBn/4wx/iZz/7WUREHHTQQfHAAw9ktqBGMnPmzDjyyCMjIqJDhw4xbdq0DFfUeglQyUqVlZVxxhlnxLhx4+LEE0+M8ePHR48ePWLmzJlxxRVXxCGHHBJDhw6NkSNH1rnPo48+OnbZZZcYOXKkAJUGOfTQQ5Pl8ePHJwHqVVddFUOGDNlom7Zt28Z3vvOdiIhYu3ZtXHnllclzDz74oNAUAJpIly5d4vjjj4+I9WHqhgC1Y8eOMX78+Gjbtu1G2+2+++7JUOjPPvssCVCPOOKIOl2ZChusW7cubr/99rjqqquSL9Cr22effeLb3/52Mqdply5d6tz30qVLY+rUqTFlypT461//Gs8991zy3Lx58+Kee+5J1r/xjW8k/xcgV61cuTI++OCDiIjYddddM1tMI6qsrEyOq1OnThmtpbUToJKVhgwZEuPGjYsjjjgi/vCHPySP77nnnvH444/HfvvtF6NGjYq2bdvWuJpgU/Ly8uKCCy6IoUOHxqxZs6JHjx5NVT45bu3atfHKK68k63Wdz3fSpElRVlYWERFf/vKXhacA0Eyef/75ZHnAgAFpw9PPqx5KNef8/bR877zzTpx++unx73//u8bjRUVFccopp8R5550Xffv2bXD/X/rSl+Kwww6Lww47LC699NJ466234q677ooHH3wwVqxYUWPbTz/9NKZOnbpZ+wNo7fIzXQB83r/+9a+4++67I2L9ROefV1BQEMOHD4+IiFtvvbVel7Cffvrp0aFDB1cPsFkmT54cK1eujIj1QWhdh/BNnDgxWa7vFBQAQMM15DM4lUrVCF59dlMX69ati1tvvTV69+5dIzzdYYcd4le/+lV88skncd999zV6mPm1r30t7rjjjpgzZ0507dq1xnOzZ8+OfffdN6666qpkTlQA6scVqGSd6667LiLW/xKw//77b3SbY445Jrp27Roff/xxjBgxIsaPH1+nvtu1axdnnnlm3H333XH99de7CyUNUv2PsPpMByFABYDm19Ag9M0334xFixZFxPphk270SG3mzp0bJ510Uo2RShHrR9fdfPPN0a5duyavYcKECfHxxx9HxPoReHl5eVFVVRXr1q2LG264ISZMmBCPPvpoTg1xpvlNnjw5pk2bFvPnz4+SkpLo2rVrHHLIIXWehuLFF1+MVatWRUREv379orS0dJPbv//++/Hee+9FRMR2220Xe+65Z0RELFy4MKZOnRoR69+zN1i4cGH8/e9/T9a7dOkSffr0SdYXLFgQr7/++kafe+edd+LNN9+Md999N9q3bx89e/aMQw45pMZc2em8+eabyf+/nj171jrqddGiRTFlypSIiCgpKYn+/ftHxPph+//6178iIpLh+xser35cbdq0qTHNHE0sBc2sbdu2qVtuuWWjz82ePTsVEamISA0ZMmST/Zx00kmpiEgVFRWlli1bVuf9f/DBB6mCgoLU7bffXp+yaQZlZWXJzz8iUmVlZZkuaaOOPPLIpMaxY8fWqU1lZWVqyy23TNrNnDmziausXUt5vakbP09aAudpbmkpP8833ngjqbFTp06pdevW1and6NGjk3bf/va3m7jKumkpr3k2aa7XbMaMGakddtihxr569OiRmjhxYpPsb2PKyspSXbt2TfZ/3nnnpSZNmpTq1atXjbq22mqr1OTJk5u0Dudp7lm3bl3q7rvvTnXr1q3Gz3fDv/z8/NS3vvWt1BtvvFFrX7vuumvS7p///Get21977bXJ9qeeemry+JNPPrnRWj7/75hjjqnR34QJE77w3KxZs1LHHnvsRtt37NgxNWLEiFRFRcUm6zzttNOSNjfccEOtx/XUU08l2++8887J44sWLarTcW211Va17oPGYwg/WeWZZ55Jlnv37r3Jbb/+9a9HRERFRUU8++yzdd5H9+7d47vf/W7ccccdUVVV1aA6ab3Wrl0bL730UrJe16tYJk2aVGPYf8+ePZuiPADgc6qPAOnfv3/k59ftTyAjR6iradOmRf/+/WPOnDnJY0OGDInp06c3681rR40alVz9tuWWW8Y111wT/fr1i8mTJ8eVV14ZBQUFEbH+qrdDDjkkXnjhhWarjZZt5cqVceSRR8bZZ58dc+fO3eg2VVVV8dRTT0Xv3r3jvvvua+YKN89HH30UBx10UPz5z3/e6PPLli2Lq666Kg466KD47LPPmrc4soYh/GSV6pfd77DDDpvctnv37sny5MmTkzud18WwYcPiwAMPjCeeeCKOO+64etdJ61V9/tPtttvO/KcAkOXMf0pTmjFjRhx++OGxcOHCiIgoLCyMhx56KE4++eRmrWPhwoVx0003JeuXXXZZbL311hER0bZt2xgxYkQccMABcfzxx0d5eXmsWLEiBg4cGM8880zss88+zVorLcu6devimGOOqXFTvb333jtOPvnk2GmnnaKsrCwmTZoUDz74YCxevDjWrVsXZ511VmyxxRYxePDgJq1tzz33jHvvvTciIl544YV48MEHI2L9dIA//elPk+26deuWto/ly5fHD3/4w5g7d2506tQpzjjjjNhnn32iuLg43nvvvfjtb38b//nPfyIi4tVXX43vfOc78eyzz9b5y7iG2HLLLZPj+vjjj5N7wxQXF8cdd9yRbFfXGyLSOASoZJUZM2Yky507d97kttXnSXnnnXfqtZ8DDjgg9t577xg5cqQAlXppaBAqQAWA5tfQINT8p9TFnDlzaoSnbdu2jfHjx8cxxxzT7LXccMMNsXz58ohY/yV/9fBog29961vxj3/8I44++uhYvnx5rFy5Mo466qh4/vnn42tf+1pzl0wL8ctf/rJGeHrhhRfGyJEjIy8vL3ls0KBBMXTo0PjWt74V//3vfyMi4vzzz4+DDjqo1gujNke3bt3izDPPTNY3BKiff3xTNnxG7LzzzvGXv/zlCxfIXHjhhXH22WfHb37zm2T7O++8M4YMGdIYh7BRbdu2Tep/6623kgC1+uM0PwEqWWX27NnJcseOHTe5bfXnNwxVqY+hQ4fGqaeeGq+//noyHUBjSaVSUVFR0ah9tgbl5eWZLqFWDQlCGzrsv7m1hNef9Pz8aImcty1bS/j5vfXWW0m41alTp1qniNqg+uf9gAEDmvRKo83REn4GmdZUr9GaNWvi2GOPTYYzFxYWxp/+9KcYOHBgk+xvU95777248847k/URI0akvWHVgQceGE899VR885vfjLKysliyZEkMHDgw3njjjSa7wa7ztPkVFRXVCDgbauXKlfHLX/4yWb/wwgtj1KhRG912hx12iBdffDH69esXs2fPjhUrVsQtt9xS44rJbLXlllvGSy+9lFy1XV1hYWHcf//9UV5eHr///e8jIuKWW26Jc889N5kWg9ZBgEpWWbZsWbJc213uqj+/4Rfj+jj22GMjPz8//vKXvzR6gFpRURElJSWN2ieZ9/kgdOjQoXHRRRfV2i6VSkVZWVlEZPf8p7Xd/RKgsXnfoalVD0KXL19e54BozZo1yXK2fvEZ4f9QJo0YMSKmT58eEevvdj9u3LiMhKcREVdccUWsXbs2ItYPXT7ttNM2uf1+++0XEyZMiGOOOSbWrFkTc+bMiUsuuSTGjh3bJPU5T5tfWVlZFBcXb3Y/v//975M5P4uKimL48OGb3L5z585x0UUXxQUXXBAREffff3/ccsstUVRUtNm1NKWzzjpro+FpdcOHD08C1Dlz5sS//vWvOPzww5ujPLKEAJWssmFuyYiINm3abHLb6gFqQ77V/P3vfx+pVCq+973v1bstrVP1+U+33XbbuOeee+rU7qGHHopHH300IrL7jzAAyDXVA9RzzjmnTgFXVVVVnHDCCcm6z24+b+rUqTXmGx0+fHicdNJJGanl1VdfTX7PjFg/3LouV8Udfvjhceutt8aFF14YERF33313fP/73xcIUcO//vWvZPmUU06pNWSMiDj99NPjyiuvjGXLlkVZWVn8+9//zvr30fPOO6/WbXr16hWHHHJIcgPrF154wf+XVkaASlZZvXp1srxu3bpNbltVVZUsb/jGtT5Gjx4dRx55ZOy22271bkvr9Pnh+3Wd32rkyJE12gEATe/z85+eeeaZ0bdv31rb/ec//0muQDX/KZ+3Zs2aOO2005K/VfbYY4+46qqrMlJLKpWKiy++OFk/5JBD4qijjqpz+/PPPz/++Mc/JvNbnnXWWU06lJ+WZ9KkScnyvvvuW6c27dq1iz322CNefPHFiIh47bXXsvpvoDZt2sROO+1Up2333HPPJEDdcGMpWg8BKlmluLg4+YW1+tCpjan+fH2Hy//jH/+It956K2677bb6F1kHRUVFyZBt6q68vDyrh/g0ZP7TNWvWxCuvvFLvdpmwePHiRhnqQ2Zk+/8f2BjvOy1btr/vVJ//tGPHjnWesqmlzH8a4f9QXTT2eTpixIh44403IiKioKAgHnjggVqnHmsqTzzxRBJSRayfl7E+817m5+fHfffdF3vuuWeUlZU12VB+52nza6wh8wsWLEiWu3fvXud23bt3T87Nhky315y23377Or/P77jjjsny4sWLm6gispUAlazSrl27ZB7U6lejbkz1ALV9+/b12s/tt98eu+22WxxxxBH1L7IO8vLy/JKQYxp6I6hJkya1iPlPI9Z/geG8BZqT9x2aUvUgtH///nX+A7n63aaz+YvPCP+HmtuMGTNqDN2//PLLo0+fPhmpZe3atXHZZZcl66ecckqdrrD+vJ122iluvvnmGkP5f/SjH8X+++/faLU6T1uuFStWJMvbbrttndtV37b6fU6yUX2+YNlqq62S5eXLlzdFOWSx7P06lVapa9euyXJtd7FfunRpsty5c+c672PGjBnx97//PYYNG9Yodyakdfj8/Kdf/epX69SuIVetAgCbr/pn8EEHHVSnNqlUKl544YVk3Wc31f36179Ohu736tUrY0P3IyLuvffemDFjRkSsvzfEz3/+8wb3df7558eAAQOS9XR3Waf1qX6h0qefflrndtW37dixY6PW1NjmzZtX520/+eSTZDnbj4vGJ0Alq/To0SNZrj5cYGOWLFmSLO+yyy513sfIkSOjc+fOMXjw4PoXSKvVkD/CIlrWVSwAkCs+P/9pXT+D33jjjWRYpvlPqW7lypXx4IMPJutXX311xobur1ixIq655ppk/YILLqgxtLi+8vPz4/rrr0/W//SnP9UrVCJ3Vb9p1Icffljndh988EGy3KVLl01uW/3eJumsWrWqzvuur3nz5kVlZWWdtq3+GlS/GnVjMn1cND4BKlmld+/eyXJtb9Bz585Nlut6NeDSpUvjoYceirPPPtswEuqlIVeSrl27Nl5++eV6twMANk/1+U87dOhQ5/lPq3/xme3zn9K8fve73yXDmbfddts47rjjMlbLrbfemlxs0qlTp7jiiis2u88BAwbE7rvvHhHrf4e99957N7tPWr699947Wa5+X4dNWbVqVTJPcETEPvvs84Vtqo8g/fjjj2vt87///W+d9t0QVVVVMX369Dpt+9prryXLG5u+I5uOi8bnNwKySv/+/ZPl6m+6G1P9+X79+tWp/7vvvjsqKyvj/PPPb1iBtEqfn/+0rlegTpo0KflWMdvnPwWAXFL9i88DDzwwCgoK6t3OF59skEql4s4770zWf/zjH0ebNm0yUsu8efPi1ltvTdaHDx9er+nM0snLy4tzzz03WR87dmysXbt2s/ulZTvssMOS5YcffrhOw/jvv//+ZN7Tdu3axTe+8Y0vbFN9BOlbb721yf4qKytj6tSpdS25QUaPHl3rNi+99FJMnjw5Wa+eXWxQn+OKiPj3v/9dxwrJBgJUssq+++6bDBOoHlhtzKRJkyJi/aXz++23X619r127Nn7961/HCSecUGOuVahN9flPt9lmm9htt93q1M7wfQDIjIYEoQ0d9k/ue/nll5Mr1AoKCuLss8/OWC3XXnttcoPS7t27x5AhQxqt78GDB0e7du0iYv3Vc3/+858brW9apkGDBsWXvvSliFh/k+frrrtuk9svWrQobrvttmT9jDPOiKKioi9sVz1ovO+++2LRokVp+/zFL35RY+7RdDacuxE1b35VF4888kjMnDkz7fPr1q2rMc1Fjx49NnpRTfXjevHFFzeZaTz99NPx5JNP1lpb9eNatWpVnaYGoGkIUMkqhYWFcfLJJ0dExOuvvx6zZ8/e6HaTJk2Kd999NyIizjnnnDp9Azx+/Pj46KOPYtiwYY1WL61DQ+c/dRULADS/hgahb731VvJHvPlPqW7cuHHJ8re//e3YfvvtM1LH22+/XWNo/c9//vONhlMN1bFjxzj11FOT9d/+9reN1jctU7t27eJnP/tZsj5mzJg455xzkpupVTdr1qzYf//9k6n4OnToEJdccslG+z3yyCOTGzovXbo0TjzxxC8MeV+3bl3cdtttMWLEiNhmm21qrbX6RS7Tp0+vcc+U2lRWVsaAAQNqXGG6QXl5eXz3u9+Nf/zjH8ljl1122UaneOnbt2+NuVF/+MMfbrTPxx9/PE499dQ6HVf37t2jpKQkqbO2C81oOoWZLgA+79JLL437778/VqxYETfffHOMHTv2C9vcc889EbF+WPSll15ap35HjhwZBxxwQI15XGBTysrK4v3334/77rsveay0tDRWrlwZW2655UbbpFKpWL58ebzyyivxzDPPJI+XlJTE6tWro23btk1eNwC0RlVVVbFkyZIYN25cMv9pxPrP4LVr10Zh4cb/9KmsrIz58+fHTTfdlDy27bbbxqJFi2KrrbYyDyo15j086aSTMlbHz372s+Tqsz59+iQXnjSmk046Kfn7a8OIP1q3iy++OP7xj38kf9vcfffd8fLLL8egQYOiR48eUVZWFpMnT45HHnkkGbqfl5cXY8eOjW7dum20zz59+sTpp58e999/f0REPPvss7H77rvHgAED4qtf/Wp88skn8eqrr8asWbNi6623jssuuywuuuiiTda56667xrbbbhvz58+PFStWxD777BPf//73Iy8vL7785S/HBRdcsNF2e+21V3zlK1+JCRMmxIABA+KUU06J/fffP4qLi2PmzJkxbty4eO+995Ltv/nNb8aPf/zjjfbVoUOHuPHGG5Or1GfNmhX77bdfDBgwIHr16hWrVq2K119/PaZOnRr5+fnxwAMPxA9/+MNNHldeXl4cfPDB8de//jUi1n+JM3jw4OjUqVOsXLkyfvWrX22yPY0oBc2sbdu2qVtuuWWT2zz00EOpgoKCVEFBQervf/97jef+9re/pQoKClLt2rVLvfTSS3Xa5yuvvJKKiNSjjz7a4LppemVlZamISP6VlZVlpI4LL7wwlZeXV6OWz//Ly8tLHX300TXa7bHHHrW2y8/PT912220ZOa7Py5bXm8bh50lL4DzNLdny81y6dGlqyy233OTnb0SkCgoKUs8880zS7q9//WuqoKCg1nYlJSWpioqKjBzb52XLa96SbO5rVlFRkWrTpk3S/r333muiSjdt4sSJNY6j+rncmD777LMa+/n000/r3YfzNPesWrUqNXDgwFrfLyMi1aZNm9RDDz1Ua5+ffvppas8999xkXx06dEj985//TD3wwAPJY6eeemraPidMmLDRfrp37552u379+qUWLVqU2m233Wo9tv79+6eWL1++yeNat25d6vjjj6/1b8KRI0em3nnnneSxnXfeOW2f77//fqpdu3Yb7euTTz6p9bWmcbgClaw0ePDg6NKlS/zP//xPDBw4ME488cT46le/Gm+99VY89thj0bt377jrrrvqfPOo22+/Pbp37x7f/e53m7hycsGQIUPi2GOPrXW7nXfeucb6PffcU+t8O3l5ea6CBoBG1L59+3jiiSc2OqS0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yCHRuXPn2G677Tba/qyzzor9998/xo8fH6+++mpERHzpS1+KE044Ib72ta/FgAEDmuU4AACAzMlL1XZJBgCQ9crLy6OkpCRZLysri+Li4gxWlH2ee+65OPjggyMi4stf/nLMmTMnCgoK6tR27dq1sf3220e7du3i+eefj65duzZhpbnLeQoAQEtkDlQAoFV4/vnnk+VvfvObdQ5PIyIKCwsjlUrFpZdeKjwFAIBWRoAKALQKEydOTJY3XIlaVzNmzIgFCxbEkUce2bhFAQAAWU+ACgDkvDVr1sQrr7ySrNc3QJ04cWJ07949dtxxx8YtDAAAyHoCVAAg57322mtRXl4eERE77LBDfOUrX6lX+4kTJ9Y7dAUAAHKDABUAyHmbM3w/ouYNqAAAgNZFgAoA5LzNnf903rx5AlQAAGilBKgAQE6rrKzcrPlPn3vuudhxxx3NfwoAAK2UABUAyGmvvfZalJWVRUREt27dzH8KAADUiwAVAMhp5j8FAAA2R2GmCwAAaErPPfdcslzfIHTmzJnxySefNChA/fDDD+PKK6+MiIitt946rr/++mjXrl29+wEAADLLFagAQM6qrKyMl19+OVmvbxA6ceLE2HHHHaN79+71ardkyZI48MADY4899oiTTz45fvvb38YNN9xQrz4AAIDs4ApUACBnTZo0KVatWhUR6+c/7dGjR73aN3T+01/96lfx0UcfxQ9/+MMYPHhwLFy4MEpLS+vdDwAAkHkCVAAgZzXG/Kc33nhjvds9+uijsf3228e2224bo0ePjqlTp8agQYPq3Q8AAJB5AlQAIGdVH77fv3//erV98803Y968efHNb36zXu0WLVoUM2fOjOOOOy4iInbbbbfYbbfd6tUHAACQPcyBCgDkrBkzZiTLe++9d73aPvzww7HPPvtE165d69VuypQpERHx9a9/vV7tAACA7OQKVAAgZ1VWVibLPXv2rHO7ZcuWxZgxY+J///d/69xm5cqVsXbt2nj11VcjIqJHjx7x2WefRUFBQbRv377uRQMAAFklL5VKpTJdBACwecrLy6OkpCRZLysri+Li4gxWlB369+8fL774YuTn58fatWsjLy+vTu3OPffceOWVV2Lq1KmRn1/7gJ3KysrYf//9o7KyMmbNmhUrVqyIPfbYI/Lz86OkpCReeumlOu87lzlPAQBoiVyBCgDkrP322y9efPHFqKqqivnz58d2221Xa5vHHnssHnjggXjttdfqFJ5GRLRp0yYmTZoUERG77757zJ8/P6ZPn75ZtQMAANnBHKgAQM76yU9+EgUFBRERMWHChFq3f+qpp2Lw4MHxm9/8JvbYY49676+8vDxmzpwZvXv3rndbAAAgOwlQAYCc1aNHj7jpppsiIuKqq66K9957b6PbrVq1Kq6++ur43ve+F2PGjIlBgwY1aH9vvPFGrFu3ToAKAAA5xBB+ACCnXXLJJbFmzZq49tprY++9945hw4bFoYceGu3bt4+PP/44/vnPf8YjjzwS2223XTz//PPRt2/fBu/rP//5T0REfP3rX2+k6gEAgExzEykAyAFuzlO7adOmxZgxY+KJJ56I+fPnRyqVig4dOsRBBx0UP/jBD+KEE06o85yn6Zx33nkxZsyYmD59eoOmAMh1zlMAAFoiASoA5ADBVP2sXr061qxZE+3bt2/Ufg844ICYMmVKrFy5MgoLDfT5POcpAAAtkd/sAYBWp23bttG2bdtG7bOqqiqmTZsWvXr1Ep4CAEAOcRMpAIBGMGPGjFi1alX06dMn06UAAACNSIAKANAIpkyZEhGxWTehAgAAso8AFQCgEWwIUA8//PAMVwIAADQmASoAQCOYMmVK7LLLLtGjR49MlwIAADQiASoAQAN8+umnMXz48Jg6dWpUVVXF66+/Hscff3ymywIAABqZW8QCADTAxRdfHOPGjYslS5bEqaeeGmvXro3zzz8/02UBAACNTIAKANAA7dq1i1133TUuuuiiGDJkSNx8882x/fbbZ7osAACgkeWlUqlUposAADZPeXl5lJSUJOtlZWVRXFycwYpy38qVK+PWW2+N2bNnx1FHHRWDBg3KdElZz3kKAEBLJEAFgBwgmKIlcJ4CANASuYkUAAAAAEAaAlQAAAAAgDQEqAAAAAAAaQhQAQAAAADSEKACAAAAAKQhQAUAAAAASKMw0wUAbJBKpaKioiLTZbRaRUVFkZeXl+kyAAAAIKsIUIGsUVFRESUlJZkuo9UqKyuL4uLiTJcBAAAAWcUQfgAAAACANASoAAAAAABpGMIPZK3FixcbUt6EysvLo7S0NNNlAAAAQFYToAJZq7i4WIAKAAAAZJQh/AAAAAAAaQhQAQAAAADSEKACAAAAAKQhQAUAAAAASEOACgAAAACQhgAVAAAAACANASoAAAAAQBoCVAAAAACANASoAAAAAABpCFABAAAAANIQoAIAAAAApCFABQAAAABIQ4AKAAAAAJCGABUAAAAAIA0BKgAAAABAGgJUAAAAAIA0BKgAAAAAAGkIUAEAAAAA0hCgAgAAAACkIUAFAAAAAEhDgErO+vDDD2PVqlWZLgMAAACAFkyASs467rjj4oILLsh0GQAAAAC0YAJUctaJJ54YDz/8cHz66aeZLgUAAACAFkqASs4655xzIj8/P+68885MlwIAAABACyVAJWd17tw5Bg8eHHfddVesXr060+UAAAAA0AIJUMlpQ4cOjQULFsTDDz+c6VIAAAAAaIEEqOS03XffPY444ogYNWpUpksBAAAAoAUSoJLzhg0bFtOmTYtnn30206UAAAAA0MIIUGl2kyZNipUrVzbb/r71rW/FrrvuGiNHjmy2fQIAAACQGwSoNLvDDjss7r///mbbX15eXlx44YXx5JNPxnvvvdds+wUAAACg5SvMdAG0PmvWrIk1a9Y06z5/9KMfxfDhw2P06NExevToZt03uePpp5+ODz/8sNbt9t9//9h9990jImLdunUxbty4qKys3GSbvLy8+N73vhedOnVqjFIBAACARiJApcVYu3ZtPPbYY/Hd7343Cgvrd+qWlJTEj3/847jzzjtjxIgR0bFjxyaqklx24403xqxZs2Lp0qWxYsWKGs/l5+fHVlttFe3atYsbbrghCVA//vjjuOGGG6KioiIWLlwYq1evrtFuiy22iC5dukRxcXEcfPDBAlQAAADIMobw0yK8++67cfjhh8eJJ54Y8+fPb1AfQ4YMiYqKirjvvvsauTpai2effTY+/PDDWL58eRx77LHJ48cee2ysXLkyPv3005g1a1accsopyXM77LBDvPvuuzF37txYsWJFdO7cOXnu5ptvjvLy8vjoo4/i3XffjZ122qlZjwcAAAConStQyTrl5eXxwQcfxOLFi2Pq1Knxz3/+M/7yl79EVVXVZvXbrVu3OP744+OOO+6IoUOHRkFBQSNVTGv0/vvvJ8vnnntuFBcX19pm6dKlsWTJkoiIKCwsjPPOOy/y832PBQAAANnMX+5knWeeeSZ23333OPTQQ2Ps2LHRq1evOOCAAxql72HDhsUHH3wQjz/+eKP0R+u0cOHCePvttyNifRB64IEH1qndxIkTk+W+fftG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" width="860"/>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-12">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li>$f(0)\oplus f(1)=0$: the first qubit is $\vert 0\rangle$, so $f$ is <strong>constant</strong></li>
-<li>$f(0)\oplus f(1)=1$: the first qubit is $\vert 1\rangle$, so $f$ is <strong>balanced</strong></li>
-</ul>
+<h2 id="Steps-1-and-2">Steps 1 and 2<a class="anchor-link" href="#Steps-1-and-2">¶</a></h2><p><strong>Step 1.</strong> Initial State $\vert 0\rangle \otimes \vert 1\rangle$.</p>
+<p><strong>Step 2.</strong> Apply $H \otimes H$ to $\vert 0\rangle \otimes \vert 1\rangle$.</p>
+<p>$$
+\begin{aligned}H \otimes H\bigl(\vert 0\rangle \otimes \vert 1\rangle\bigr) = H\vert 0\rangle \otimes H\vert 1\rangle
+&amp;= \frac{1}{\sqrt{2}}\bigl(\vert 0\rangle+\vert 1\rangle\bigr) \otimes \frac{1}{\sqrt{2}}\bigl(\vert 0\rangle-\vert 1\rangle\bigr) \\
+&amp;= \tfrac{1}{2}\bigl(\vert 00\rangle - \vert 01\rangle + \vert 10\rangle - \vert 11\rangle\bigr)\end{aligned}
+$$</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-13">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="All-four-functions">All four functions<a class="anchor-link" href="#All-four-functions">¶</a></h2>
+<h2 id="Step-3:-apply-$U_f$">Step 3: apply $U_f$<a class="anchor-link" href="#Step-3:-apply-$U_f$">¶</a></h2><p><strong>Step 3.</strong> Apply $U_f$:</p>
+<p>$$
+\begin{aligned}\tfrac{1}{2}\Bigl\{&amp;\vert 0, 0 \oplus f(0)\rangle - \vert 0, 1 \oplus f(0)\rangle \\
+&amp;+ \vert 1, 0 \oplus f(1)\rangle - \vert 1, 1 \oplus f(1)\rangle\Bigr\}\end{aligned}
+$$</p>
+<p>The ingenious step made by Deutsch was to see that this could be written as</p>
+<p>$$
+\left(\frac{(-1)^{f(0)}\vert 0\rangle + (-1)^{f(1)}\vert 1\rangle}{\sqrt{2}}\right)
+\left(\frac{\vert 0\rangle - \vert 1\rangle}{\sqrt{2}}\right).
+$$</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell-14">
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-14">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-four-functions">The four functions<a class="anchor-link" href="#The-four-functions">¶</a></h2><p>Let’s consider this carefully.</p>
+<ol>
+<li>$f_1(0) = 0$, $f_1(1) = 0$.</li>
+</ol>
+<p>$$
+\tfrac{1}{2}\bigl(\vert 0,0\rangle-\vert 0,1\rangle+\vert 1,0\rangle-\vert 1,1\rangle\bigr)
+= \left(\frac{\vert 0\rangle+\vert 1\rangle}{\sqrt{2}}\right) \left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right)
+$$</p>
+<ol start="2">
+<li>$f_2(0) = 0$, $f_2(1) = 1$.</li>
+</ol>
+<p>$$
+\tfrac{1}{2}\bigl(\vert 0,0\rangle-\vert 0,1\rangle+\vert 1,1\rangle-\vert 1,0\rangle\bigr)
+= \left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right) \left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right)
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-15">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-four-functions-continued">The four functions <small>continued</small><a class="anchor-link" href="#The-four-functions-continued">¶</a></h2><ol start="3">
+<li>$f_3(0) = 1$, $f_3(1) = 0$.</li>
+</ol>
+<p>$$
+\tfrac{1}{2}\bigl(\vert 0,1\rangle-\vert 0,0\rangle+\vert 1,0\rangle-\vert 1,1\rangle\bigr)
+= \left(\frac{-\vert 0\rangle+\vert 1\rangle}{\sqrt{2}}\right) \left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right)
+$$</p>
+<ol start="4">
+<li>$f_4(0) = 1$, $f_4(1) = 1$.</li>
+</ol>
+<p>$$
+\tfrac{1}{2}\bigl(\vert 0,1\rangle-\vert 0,0\rangle+\vert 1,1\rangle-\vert 1,0\rangle\bigr)
+= \left(\frac{-\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right) \left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right)
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-16">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-phase">The phase<a class="anchor-link" href="#The-phase">¶</a></h2><p>Returning, we write</p>
+<p>$$
+\begin{aligned}&amp;\left(\frac{(-1)^{f(0)}\vert 0\rangle + (-1)^{f(1)}\vert 1\rangle}{\sqrt{2}}\right) \left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right) \\[6pt]
+&amp;= (-1)^{f(0)} \left(\frac{\vert 0\rangle + (-1)^{f(0)\oplus f(1)}\vert 1\rangle}{\sqrt{2}}\right) \left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right).\end{aligned}
+$$</p>
+<p>(Somehow!) Deutsch has encoded $f(x)$ into the phase of the first qubit, so that the first qubit ends in the superposition $(\vert 0\rangle \pm \vert 1\rangle)/\sqrt{2}$.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-phase-continued">The phase <small>continued</small><a class="anchor-link" href="#The-phase-continued">¶</a></h2><p>The relative phase $(f(0) \oplus f(1))$ contributes to this superposition. The relative phase can be measured. Either $f(0) \oplus f(1)$ equals $0$ (<em>constant</em>) or $1$ (<em>balanced</em>).</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Constant-functions">Constant functions<a class="anchor-link" href="#Constant-functions">¶</a></h2><p>If $f(0) \oplus f(1) = 0$ then the state is</p>
+<p>$$
+\left(\frac{\vert 0\rangle+\vert 1\rangle}{\sqrt{2}}\right) \left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right)
+$$</p>
+<p>and applying the final Hadamard:</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Constant-functions-continued">Constant functions <small>continued</small><a class="anchor-link" href="#Constant-functions-continued">¶</a></h2><p><strong>Step 4.</strong> $H \otimes I \left(\dfrac{\vert 0\rangle+\vert 1\rangle}{\sqrt{2}}\right) \left(\dfrac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right)$</p>
+<p>yields</p>
+<p>$$
+\left(\frac{(\vert 0\rangle+\vert 1\rangle)+(\vert 0\rangle-\vert 1\rangle)}{2}\right) \left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right) = \vert 0\rangle\left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right).
+$$</p>
+<p><em>Result:</em> System 1 is in $\vert 0\rangle$ state if $f(x)$ is a constant function. A measurement on System 1 yields the value 0.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Balanced-functions">Balanced functions<a class="anchor-link" href="#Balanced-functions">¶</a></h2><p>If $f(0) \oplus f(1) = 1$ then the system is</p>
+<p>$$
+\left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right) \left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right)
+$$</p>
+<p>and applying $H \otimes I$ to this yields</p>
+<p>$$
+\cong \vert 1\rangle\left(\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt{2}}\right).
+$$</p>
+<p><em>Result:</em> System 1 is in $\vert 1\rangle$ state if $f(x)$ is a balanced function. A measurement on System 1 yields the value 1.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Try-it-in-Python">Try it in Python<a class="anchor-link" href="#Try-it-in-Python">¶</a></h2><p>All four functions, each evaluated once.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell-22">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7473,21 +7668,6 @@ f3 (1, 0)  measure 1 -&gt; balanced
 f4 (1, 1)  measure 0 -&gt; constant
 </pre>
 </div>
-</div>
-</div>
-</div>
-</div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-15">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Review">Review<a class="anchor-link" href="#Review">¶</a></h2><ul>
-<li>Hadamards prepare a superposition of all inputs</li>
-<li>$U_f$ acts on all of them at once</li>
-<li>Deutsch's algorithm turns the answer into a phase, then reads it with one more Hadamard</li>
-</ul>
 </div>
 </div>
 </div>

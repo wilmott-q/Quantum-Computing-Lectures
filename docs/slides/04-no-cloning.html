@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>The no-cloning theorem</title>
+<title>The No-Cloning Theorem</title>
 <style type="text/css">
 /**
  * reveal.js 5.2.0
@@ -7230,6 +7230,11 @@ main { height: 100%; }
 .reveal .jp-RenderedHTMLCommon :is(td, th) { padding: 7px 15px; text-align: center; max-width: none; }
 .reveal .jp-RenderedHTMLCommon :is(td, th):first-child { text-align: left; }
 .reveal .jp-RenderedHTMLCommon tbody tr { background: none; border-bottom: 1px solid #d9dde3; }
+.reveal .celltag_compact .highlight pre, .reveal .celltag_compact .jp-RenderedText pre { font-size: 16px; }
+.reveal .jp-RenderedHTMLCommon h2 small { font-size: .5em; font-weight: 400; color: #636a76; margin-left: .5em; }
+.reveal .fit table { font-size: .83em !important; }
+.reveal .jp-InputArea-editor pre { white-space: pre-wrap; }
+.reveal .celltag_compact .jp-RenderedImage img { max-height: 290px; }
 </style>
 <script>
 window.MathJax = {
@@ -7250,7 +7255,7 @@ window.MathJax = {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="The-no-cloning-theorem">The no-cloning theorem<a class="anchor-link" href="#The-no-cloning-theorem">¶</a></h1><p>Lecture 7</p>
+<h1 id="The-No-Cloning-Theorem">The No-Cloning Theorem<a class="anchor-link" href="#The-No-Cloning-Theorem">¶</a></h1><p>Lecture 7</p>
 <p class="byline">Dr Colin Wilmott · Nottingham Trent University<br/>MATH44021 Quantum Computing &amp; Cryptography</p>
 </div>
 </div>
@@ -7262,99 +7267,117 @@ window.MathJax = {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Copying">Copying<a class="anchor-link" href="#Copying">¶</a></h2><p>We copy classical data almost every day. Can we copy a qubit?</p>
+<h2 id="Can-we-copy-a-qubit?">Can we copy a qubit?<a class="anchor-link" href="#Can-we-copy-a-qubit?">¶</a></h2><p>We copy classical data almost every day.</p>
+<p>In fact, this is amongst the most common functions with digital media (of course we should not copy media that are copyright protected).</p>
+<p>This cannot be done in quantum information theory! We cannot clone an unknown quantum state with unitary operations.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-02">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="box thm">
+<h2 id="The-no-cloning-theorem">The no-cloning theorem<a class="anchor-link" href="#The-no-cloning-theorem">¶</a></h2><div class="box thm">
 <p><strong>Theorem (No-Cloning).</strong> An unknown quantum system cannot be cloned by unitary transformations.</p>
 </div>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-03">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Proof">Proof<a class="anchor-link" href="#Proof">¶</a></h2><p>Suppose $U:\vert \varphi 0\rangle\mapsto\vert \varphi\varphi\rangle$ for every state, and let $\vert \psi\rangle=\tfrac{1}{\sqrt2}(\vert \varphi\rangle+\vert \phi\rangle)$.</p>
+<h2 id="Proof">Proof<a class="anchor-link" href="#Proof">¶</a></h2><p><strong>Proof.</strong> Suppose there exists a unitary transformation $U$ that makes a clone of a quantum system. Namely suppose $U$ acts, for a state $\vert \varphi\rangle$, as</p>
+<p>$$
+U: \vert \varphi 0\rangle \mapsto \vert \varphi\varphi\rangle.
+$$</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-04">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>By linearity,</p>
-<p>$$U\vert \psi 0\rangle=\tfrac{1}{\sqrt2}(\vert \varphi\varphi\rangle+\vert \phi\phi\rangle)$$</p>
+<h2 id="Proof-continued">Proof <small>continued</small><a class="anchor-link" href="#Proof-continued">¶</a></h2><p>Let $\vert \varphi\rangle$ and $\vert \phi\rangle$ be two states that are linearly independent. Then we should have</p>
+<p>$$
+U\vert \varphi 0\rangle = \vert \varphi\varphi\rangle \qquad {\textrm{and}} \qquad U\vert \phi 0\rangle = \vert \phi\phi\rangle
+$$</p>
+<p>by definition. Now, the action of $U$ on the state $\vert \psi\rangle = \frac{1}{\sqrt{2}}(\vert \varphi\rangle+\vert \phi\rangle)$ yields</p>
+<p>$$
+U\vert \psi 0\rangle = \frac{1}{\sqrt{2}}(U\vert \varphi 0\rangle + U\vert \phi 0\rangle) = \frac{1}{\sqrt{2}}(\vert \varphi \varphi\rangle + \vert \phi \phi\rangle).
+$$</p>
 </div>
 </div>
 </div>
-</div></div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-05">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>But if $U$ clones, then</p>
-<p>$$U\vert \psi 0\rangle=\vert \psi\psi\rangle=\tfrac12(\vert \varphi\varphi\rangle+\vert \varphi\phi\rangle+\vert \phi\varphi\rangle+\vert \phi\phi\rangle)$$</p>
+<h2 id="Proof-continued">Proof <small>continued</small><a class="anchor-link" href="#Proof-continued">¶</a></h2><p>If $U$ were a cloning transformation, we must also have</p>
+<p>$$
+U\vert \psi 0\rangle = \vert \psi \psi\rangle = \frac{1}{2}(\vert \varphi\varphi\rangle+\vert \varphi\phi\rangle+\vert \phi\varphi\rangle+\vert \phi\phi\rangle),
+$$</p>
+<p>which contradicts the previous result. Therefore, there does not exist a unitary cloning transformation.</p>
 </div>
 </div>
 </div>
-</div></div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-06">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>These differ, so no such $U$ exists. $\square$</p>
+<h2 id="Can-we-clone-by-measuring?">Can we clone by measuring?<a class="anchor-link" href="#Can-we-clone-by-measuring?">¶</a></h2><p>Clearly, there is no way to clone a state by measurement. A measurement is probabilistic and non-unitary, and it gets rid of the component of the state which is in the orthogonal complement of the reserved subspace.</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-07">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="The-loophole">The loophole<a class="anchor-link" href="#The-loophole">¶</a></h2><p>The theorem is about <strong>arbitrary</strong> states. If the data are only ever $\vert 0\rangle$ or $\vert 1\rangle$, we can copy them.</p>
+<h2 id="The-loophole">The loophole<a class="anchor-link" href="#The-loophole">¶</a></h2><p>It should be kept in mind that the no-cloning theorem states that we cannot copy an arbitrary state.</p>
+<p>The loophole is that the theorem does not apply if the states to be cloned are limited to $\vert 0\rangle$ and $\vert 1\rangle$.</p>
+<p>Therefore, if the data under consideration are limited within $\vert 0\rangle$ and $\vert 1\rangle$, we can copy the qubit states even in a quantum computer.</p>
+<p>This fact is used to construct quantum error correcting codes.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-08">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Quantum error correcting codes use this fact.</p>
+<h2 id="Drawing-a-one-qubit-gate">Drawing a one-qubit gate<a class="anchor-link" href="#Drawing-a-one-qubit-gate">¶</a></h2><p>It is convenient to introduce graphical representations of quantum gates. A one-qubit gate whose unitary matrix representation is $U$ is depicted as</p>
+<img alt="A one-qubit gate U" class="figure" src="data:image/png;base64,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" width="420"/>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-09">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="A-CNOT-as-a-copier">A CNOT as a copier<a class="anchor-link" href="#A-CNOT-as-a-copier">¶</a></h2>
+<h2 id="Try-it-in-Python">Try it in Python<a class="anchor-link" href="#Try-it-in-Python">¶</a></h2><p>What happens when a CNOT is used as a copier.</p>
 </div>
 </div>
 </div>
@@ -7397,21 +7420,6 @@ window.MathJax = {
    got [0.707 0.    0.    0.707]  wanted [0.5 0.5 0.5 0.5]
 </pre>
 </div>
-</div>
-</div>
-</div>
-</div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-11">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Review">Review<a class="anchor-link" href="#Review">¶</a></h2><ul>
-<li>No unitary copies an unknown state: linearity forbids it</li>
-<li>Measuring does not help, because it destroys the superposition</li>
-<li>Known orthogonal states, such as $\vert 0\rangle$ and $\vert 1\rangle$, can be copied</li>
-</ul>
 </div>
 </div>
 </div>

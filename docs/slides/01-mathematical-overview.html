@@ -7230,6 +7230,11 @@ main { height: 100%; }
 .reveal .jp-RenderedHTMLCommon :is(td, th) { padding: 7px 15px; text-align: center; max-width: none; }
 .reveal .jp-RenderedHTMLCommon :is(td, th):first-child { text-align: left; }
 .reveal .jp-RenderedHTMLCommon tbody tr { background: none; border-bottom: 1px solid #d9dde3; }
+.reveal .celltag_compact .highlight pre, .reveal .celltag_compact .jp-RenderedText pre { font-size: 16px; }
+.reveal .jp-RenderedHTMLCommon h2 small { font-size: .5em; font-weight: 400; color: #636a76; margin-left: .5em; }
+.reveal .fit table { font-size: .83em !important; }
+.reveal .jp-InputArea-editor pre { white-space: pre-wrap; }
+.reveal .celltag_compact .jp-RenderedImage img { max-height: 290px; }
 </style>
 <script>
 window.MathJax = {
@@ -7262,172 +7267,209 @@ window.MathJax = {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Kets">Kets<a class="anchor-link" href="#Kets">¶</a></h2><p>Quantum mechanics lives in the complex vector space $\mathbb{C}^n$. A vector there is a <strong>ket</strong>:</p>
-<p>$$\vert x\rangle = \begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix}, \qquad x_i\in\mathbb{C}$$</p>
+<h2 id="Basics-of-vectors-and-matrices">Basics of vectors and matrices<a class="anchor-link" href="#Basics-of-vectors-and-matrices">¶</a></h2><p>The set of natural numbers $\{1,2,3,\dots\}$ is denoted by $\mathbb{N}$. The set of integers</p>
+<p>$$
+\{\dots,-2,-1,0,1,2,\dots\}
+$$</p>
+<p>is denoted by $\mathbb{Z}$. $\mathbb{Q}$ denotes the set of rational numbers. Finally, $\mathbb{R}$ and $\mathbb{C}$ denote the sets of real and complex numbers, respectively. Observe that $\mathbb{N}\subset \mathbb{Z}\subset \mathbb{Q}\subset \mathbb{R}\subset \mathbb{C}$.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-02">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Kets add, and multiply by scalars $\alpha\in\mathbb{C}$, entry by entry.</p>
+<h2 id="Vector-spaces">Vector spaces<a class="anchor-link" href="#Vector-spaces">¶</a></h2><p>The vector spaces encountered in physics are mostly real and complex.</p>
+<p>Classical mechanics and electrodynamics are formulated in real vector spaces, while quantum mechanics (and hence these lectures) is founded on complex vector spaces.</p>
+<p>In this lecture, we briefly summarise vector spaces and matrices (linear maps), taking applications to quantum mechanics into account.</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-03">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Linear-independence-and-bases">Linear independence and bases<a class="anchor-link" href="#Linear-independence-and-bases">¶</a></h2><ul>
-<li>$\{\vert x_1\rangle,\dots,\vert x_k\rangle\}$ is <strong>linearly independent</strong> if $\sum_i\alpha_i\vert x_i\rangle=0$ only when every $\alpha_i=0$</li>
-<li>In $\mathbb{C}^n$, a linearly independent set has at most $n$ kets</li>
-<li>$n$ linearly independent kets form a <strong>basis</strong>: every $\vert x\rangle$ is a unique combination $\sum_i\alpha_i\vert x_i\rangle$</li>
-</ul>
+<h2 id="Vector-spaces-continued">Vector spaces <small>continued</small><a class="anchor-link" href="#Vector-spaces-continued">¶</a></h2><p>A <em>vector space</em> is a set where the addition of two vectors and multiplication by an element (from e.g. $\mathbb{R}$ or $\mathbb{C}$), a scalar, are defined. It is assumed that the reader is familiar with the definition of various properties of a vector space. In these lectures, we will be concerned mostly with vector spaces over the complex numbers, that is complex vector spaces, which are denoted $\mathbb{C}^n$.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-04">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Question.</strong> Show that $\begin{pmatrix}1\\1\\1\end{pmatrix}, \begin{pmatrix}1\\0\\1\end{pmatrix}, \begin{pmatrix}1\\-1\\-1\end{pmatrix}$ is a basis for $\mathbb{C}^3$.</p>
+<h2 id="Kets">Kets<a class="anchor-link" href="#Kets">¶</a></h2><p>An element of $\mathbb{C}^n$ will be denoted by $\vert x\rangle$, instead of the more familiar $\vec{x}$ or $\tilde{x}$, which you may have encountered in other modules. $\vert x\rangle \in \mathbb{C}^n$ is expressed as a column of $n$ complex numbers $x_i$ ($1\leq i \leq n$) as</p>
+<p>$$
+\vert x\rangle := \begin{pmatrix}x_1 \\
+\vdots \\
+x_n\end{pmatrix}, \qquad x_i \in \mathbb{C}.
+$$</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-05">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Bras-and-the-inner-product">Bras and the inner product<a class="anchor-link" href="#Bras-and-the-inner-product">¶</a></h2><p>Each ket has a <strong>bra</strong>, its complex-conjugated transpose:</p>
-<p>$$\langle x\vert  = (\vert x\rangle)^\dagger = (x_1^*, \dots, x_n^*)$$</p>
+<h2 id="Adding-and-scaling-kets">Adding and scaling kets<a class="anchor-link" href="#Adding-and-scaling-kets">¶</a></h2><p>The integer $n\in\mathbb{N}$ is called the dimension of the vector space.</p>
+<p>An element $\vert x\rangle \in \mathbb{C}^n$ is also called a <em>ket vector</em>, or simply a ket. For $\vert x\rangle, \vert y\rangle \in \mathbb{C}^n$, and $\alpha \in \mathbb{C}$, vector addition and scalar multiplication are defined in the usual way;</p>
+<p>$$
+\vert x\rangle = \begin{pmatrix}x_1 \\
+x_2\\
+\vdots \\
+x_n\end{pmatrix}, \ \vert y\rangle = \begin{pmatrix}y_1 \\
+y_2\\
+\vdots \\
+y_n\end{pmatrix} \Longrightarrow \vert x+y\rangle = \begin{pmatrix}x_1+y_1 \\
+x_2+y_2\\
+\vdots \\
+x_n+y_n\end{pmatrix}, \ {\textrm{and}} \ \alpha\vert x\rangle = \begin{pmatrix}\alpha x_1 \\
+\alpha x_2\\
+\vdots \\
+\alpha x_n\end{pmatrix},
+$$</p>
+<p>respectively.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-06">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The <strong>inner product</strong> and the <strong>norm</strong> are</p>
-<p>$$\langle x\vert y\rangle=\sum_{i=1}^n x_i^*y_i, \qquad \Vert\vert x\rangle\Vert=\sqrt{\langle x\vert x\rangle}$$</p>
+<h2 id="Adding-and-scaling-kets-continued">Adding and scaling kets <small>continued</small><a class="anchor-link" href="#Adding-and-scaling-kets-continued">¶</a></h2><p>All the components of the zero vector are zero. The reader should verify that these definitions satisfy all the axioms of a vector space.</p>
 </div>
 </div>
 </div>
-</div></div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-07">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Example.</strong> $\vert \psi\rangle=\sqrt{\tfrac23}\vert 0\rangle+i\sqrt{\tfrac13}\vert 1\rangle$ has $\langle \psi\vert \psi\rangle=\tfrac23+\tfrac13=1$.</p>
+<h2 id="Linear-dependence-and-independence-of-vectors">Linear dependence and independence of vectors<a class="anchor-link" href="#Linear-dependence-and-independence-of-vectors">¶</a></h2><p>Let us consider a set of $k$ kets $\{ \vert x_1\rangle, \cdots,\vert x_k\rangle\}, \vert x_i\rangle \in \mathbb{C}^n$. This set is said to be <em>linearly dependent</em> if the equation</p>
+<p>$$
+\sum_{i=1}^{k}{\alpha_i\vert x_i\rangle} = 0
+$$</p>
+<p>has a solution $\alpha_1, \cdots,\alpha_k$ at least one of which is non-vanishing. In other words, the vectors $\vert x_i\rangle$ are linearly dependent if one of the vectors can be expressed as a linear combination of the others.</p>
+<p>If, in contrast, the trivial solution $\alpha_i = 0$ ($1\leq i \leq k$) is the only solution of $\sum_{i=1}^{k}{\alpha_i\vert x_i\rangle} = 0$, then the set $\{ \vert x_1\rangle, \cdots,\vert x_k\rangle\}, \vert x_i\rangle \in \mathbb{C}^n$ is said to be <em>linearly independent</em>.</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-08">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Orthonormal-bases-and-completeness">Orthonormal bases and completeness<a class="anchor-link" href="#Orthonormal-bases-and-completeness">¶</a></h2><div class="box def">
-<p><strong>Orthonormal basis.</strong> $\langle e_i\vert e_j\rangle=\delta_{ij}$, so that $\vert x\rangle=\sum_i \langle e_i\vert x\rangle\,\vert e_i\rangle$</p>
+<h2 id="Linear-independence:-question">Linear independence: question<a class="anchor-link" href="#Linear-independence:-question">¶</a></h2><p><strong>Question.</strong> Determine the condition under which the kets $\vert v_1\rangle = \begin{pmatrix}x \\ y\\ 3\end{pmatrix}$ and $\vert v_2\rangle = \begin{pmatrix}2 \\ x-y\\ 1\end{pmatrix} \in \mathbb{R}^3$ are linearly independent. (Consider the case of linear dependence — one as a scalar multiple of the other.)</p>
 </div>
 </div>
 </div>
-</div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-09">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Since this holds for every $\vert x\rangle$, we get the <strong>completeness relation</strong></p>
-<p>$$\sum_{i=1}^n \vert e_i\rangle\langle e_i\vert  = \mathbb{I}_n$$</p>
+<h2 id="Bases">Bases<a class="anchor-link" href="#Bases">¶</a></h2><div class="box thm">
+<p><strong>Theorem.</strong> If a set of $k$ kets in $\mathbb{C}^n$ is linearly independent, the number $k$ satisfies $k\leq n$. The set is always linearly dependent if $k&gt;n.$</p>
+</div>
+<p>Suppose there are $n$ linearly independent kets $\{ \vert x_1\rangle, \cdots,\vert x_n\rangle\}, \vert x_i\rangle \in \mathbb{C}^n$. Then any $\vert x\rangle \in \mathbb{C}^n$ can be expressed uniquely as a linear combination of these $n$ kets;</p>
+<p>$$
+\vert x\rangle = \sum_{i=1}^{n}{\alpha_i\vert x_i\rangle}.
+$$</p>
+<p>The set of $n$ linearly independent kets is called a <em>basis</em> of $\mathbb{C}^n$. The vector space spanned by the basis $\{\vert x_i\rangle\}$ is often denoted as Span($\{\vert x_i\rangle\}$).</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-10">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Projectors">Projectors<a class="anchor-link" href="#Projectors">¶</a></h2><p>The matrices $P_k=\vert e_k\rangle\langle e_k\vert $ satisfy</p>
-<ol>
-<li>$P_k^2=P_k$</li>
-<li>$P_kP_j=0$ for $k\neq j$</li>
-<li>$\sum_k P_k=\mathbb{I}_n$</li>
-</ol>
+<h2 id="Bases:-question">Bases: question<a class="anchor-link" href="#Bases:-question">¶</a></h2><p><strong>Question.</strong> Show that the set of vectors $\vert v_1\rangle = \begin{pmatrix}1 \\ 1\\ 1\end{pmatrix}$, $\vert v_2\rangle = \begin{pmatrix}1 \\ 0\\ 1\end{pmatrix}$, and $\vert v_3\rangle = \begin{pmatrix}1 \\ -1\\ -1\end{pmatrix}$ is a basis for $\mathbb{C}^3$. (Consider the matrix determinant.)</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-11">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Example.</strong> Verify this for $\vert e_1\rangle=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}$ and $\vert e_2\rangle=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}$.</p>
+<h2 id="Dual-Vector-Spaces">Dual Vector Spaces<a class="anchor-link" href="#Dual-Vector-Spaces">¶</a></h2><p>A function $f : \mathbb{C}^n \mapsto \mathbb{C}$ is called a <em>linear function</em> if it satisfies the linearity condition,</p>
+<p>$$
+f(\alpha \vert x\rangle + \beta \vert y\rangle) = \alpha f(\vert x\rangle)+\beta f(\vert y\rangle)
+$$</p>
+<p>$\forall \vert x\rangle, \vert y\rangle \in \mathbb{C}^n$ and $\forall \alpha, \beta \in \mathbb{C}$.</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-12">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Outer-products-and-matrices">Outer products and matrices<a class="anchor-link" href="#Outer-products-and-matrices">¶</a></h2><p>$\vert w\rangle\langle v\vert $ is a matrix: column times row. Any operator can be written with them:</p>
-<p>$$A=\sum_{ij}A_{ij}\,\vert i\rangle\langle j\vert , \qquad A_{ij}=\langle i\vert A\vert j\rangle$$</p>
+<h2 id="Bra-vectors">Bra vectors<a class="anchor-link" href="#Bra-vectors">¶</a></h2><p>To express $f$ in component form, let us introduce the following. Let us consider a row vector $\langle y\vert = (y_1, y_2, \cdots, y_n)$, where $y_i \in \mathbb{C}$. The row vector $\langle y\vert$ is called a <em>bra vector</em>. Next we define the <em>inner product</em> of $\langle y\vert$ on $\vert x\rangle$ as</p>
+<p>$$
+\langle y\vert x\rangle = \sum_{i=1}^{n}{y_ix_i}.
+$$</p>
+<p>A bra vector with the inner product above induces a linear function</p>
+<p>$$
+\langle y\vert(\vert x\rangle) = \langle y\vert x\rangle.
+$$</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-13">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Example.</strong></p>
-<p>$$\begin{pmatrix}1&amp;1+i\\2&amp;3+2i\end{pmatrix}=\vert 0\rangle\langle 0\vert +(1+i)\vert 0\rangle\langle 1\vert +2\vert 1\rangle\langle 0\vert +(3+2i)\vert 1\rangle\langle 1\vert $$</p>
+<h2 id="Bra-vectors-continued">Bra vectors <small>continued</small><a class="anchor-link" href="#Bra-vectors-continued">¶</a></h2><p>In fact, to see this is linear, observe that</p>
+<p>$$
+\begin{aligned}\langle y\vert(\alpha \vert x\rangle + \beta \vert z\rangle) &amp;= \sum_{i=1}^{n}{y_i(\alpha {x_i} + \beta {z_i})} \\
+&amp;= \alpha \sum_{i=1}^{n}{y_i {x_i}} + \beta \sum_{i=1}^{n}{y_iz_i} \\
+&amp;= \alpha\langle y\vert x\rangle + \beta\langle y\vert z\rangle.\end{aligned}
+$$</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Hermitian-and-unitary-operators">Hermitian and unitary operators<a class="anchor-link" href="#Hermitian-and-unitary-operators">¶</a></h2><div class="box def">
-<p><strong>Hermitian.</strong> $A^\dagger=A$, where $A^\dagger$ is the complex conjugate transpose. Its eigenvalues are real.</p>
-</div>
-<div class="box def">
-<p><strong>Unitary.</strong> $UU^\dagger=\mathbb{I}$. It preserves inner products: $\langle u\vert U^\dagger U\vert v\rangle=\langle u\vert v\rangle$.</p>
-</div>
+<h2 id="The-dual-vector-space">The dual vector space<a class="anchor-link" href="#The-dual-vector-space">¶</a></h2><p>The vector space of linear functions (bra vectors) is called the <em>dual vector space</em>, or dual space, and is denoted $(\mathbb{C}^n)^\perp$ (or $(\mathbb{C}^n)^*$). Thus, we identify the set of all bra vectors with</p>
+<p>$$
+(\mathbb{C}^n)^\perp = \{\langle y\vert = (y_1,y_2, \cdots,y_n) \ \vert \ y_i \in \mathbb{C}\}.
+$$</p>
 </div>
 </div>
 </div>
@@ -7438,64 +7480,586 @@ window.MathJax = {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="The-Pauli-matrices">The Pauli matrices<a class="anchor-link" href="#The-Pauli-matrices">¶</a></h2><p>$$\sigma_x=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\qquad \sigma_y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}\qquad \sigma_z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$$</p>
+<h2 id="From-a-ket-to-a-bra">From a ket to a bra<a class="anchor-link" href="#From-a-ket-to-a-bra">¶</a></h2><p>An important linear function is the bra function obtained from a ket vector. Given $\vert x\rangle \in \mathbb{C}^n$ we define the bra vector $\langle x\vert$ associated to $\vert x\rangle$ by</p>
+<p>$$
+\vert x\rangle \in \mathbb{C}^n \mapsto \langle x\vert = (x_1^*,x_2^*, \cdots,x_n^*) \in (\mathbb{C}^n)^\perp.
+$$</p>
+<p>See that $\langle x\vert$ is the complex-conjugated transpose of $\vert x\rangle$, typically written $\langle x\vert = (\vert x\rangle)^\dagger$.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-16">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li>Each is both Hermitian and unitary</li>
-<li>With the identity, they form an orthogonal basis of the $2\times2$ Hermitian matrices</li>
-</ul>
+<h2 id="The-norm-and-the-inner-product">The norm and the inner product<a class="anchor-link" href="#The-norm-and-the-inner-product">¶</a></h2><p>The <em>norm</em> (length) of a vector $\vert x\rangle$ is defined by</p>
+<p>$$
+\Vert \vert x\rangle \Vert = \sqrt{\langle {x}\vert {x}\rangle}.
+$$</p>
+<p>Given $\vert x\rangle, \vert y\rangle \in \mathbb{C}^n$, the inner product of $\vert x\rangle$ and $\vert y\rangle$ is given by</p>
+<p>$$
+\langle x\vert y\rangle = \sum_{i=1}^{n}{x_i^*y_i}.
+$$</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-17">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Tensor-product">Tensor product<a class="anchor-link" href="#Tensor-product">¶</a></h2><p>It joins two spaces into a larger one: $\mathbb{C}^m\otimes\mathbb{C}^n$ has dimension $mn$.</p>
-<p>$$\begin{pmatrix}v_0\\v_1\end{pmatrix}\otimes\begin{pmatrix}w_0\\w_1\end{pmatrix}=\begin{pmatrix}v_0w_0\\v_0w_1\\v_1w_0\\v_1w_1\end{pmatrix}$$</p>
+<h2 id="The-inner-product-in-a-basis">The inner product in a basis<a class="anchor-link" href="#The-inner-product-in-a-basis">¶</a></h2><p>Inspecting this a little more, let us consider an orthonormal basis of $n$ vectors $\vert i\rangle$. Then the inner product between any two arbitrary vectors $(\vert v\rangle, \vert w\rangle) \in \mathbb{C}^n$ can be expressed</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-18">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>For operators, $(A\otimes B)(\vert v\rangle\otimes\vert w\rangle)=A\vert v\rangle\otimes B\vert w\rangle$.</p>
+<h2 id="The-inner-product-in-a-basis-continued">The inner product in a basis <small>continued</small><a class="anchor-link" href="#The-inner-product-in-a-basis-continued">¶</a></h2><div class="fit" style="font-size: 88%">
+<p>$$
+\begin{aligned}\langle v\vert w\rangle &amp;= {\left(\sum_{i}{v_i\vert i\rangle}\right)^\dagger}{\left(\sum_{j}{w_j\vert j\rangle}\right)} \\
+&amp;= \sum_{ij}^{}{v_i^*w_j\langle i\vert j\rangle} \\
+&amp;= \sum_{ij}^{}{v_i^*w_j\delta_{ij}} \\
+&amp;= \sum_i{v_i^*w_i} \\
+&amp;= (v_1^* \dots v_n^*)\begin{pmatrix}w_1 \\
+\vdots \\
+w_n \end{pmatrix}.\end{aligned}
+$$</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-19">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Checking-it-in-Python">Checking it in Python<a class="anchor-link" href="#Checking-it-in-Python">¶</a></h2>
+<h2 id="The-inner-product:-example">The inner product: example<a class="anchor-link" href="#The-inner-product:-example">¶</a></h2><p><strong>Example.</strong> The inner product of a unit vector is 1. Let $\vert \psi\rangle = \sqrt{\frac{2}{3}}\vert 0\rangle+i\sqrt{\frac{1}{3}}\vert 1\rangle$. Then $\langle \psi\vert \psi\rangle = 2/3+ 1/3 = 1.$</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell-20">
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Basis,-Completeness-and-Projectors">Basis, Completeness and Projectors<a class="anchor-link" href="#Basis,-Completeness-and-Projectors">¶</a></h2><p>Any set of $n$ linearly independent kets $\{\vert x_i\rangle\} \in \mathbb{C}^n$ is called a basis. An arbitrary ket $\vert x\rangle \in \mathbb{C}^n$ is expressed uniquely as a linear combination of these basis elements,</p>
+<p>$$
+\vert x\rangle = \sum_{i=1}^{n}{\alpha_i \vert x_i\rangle}.
+$$</p>
+<p>The $n$ complex numbers $\alpha_i$ are called the <em>components</em> of $\vert x\rangle$ with respect to the basis $\{\vert x_i\rangle\} \in \mathbb{C}^n$.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Orthonormal-bases">Orthonormal bases<a class="anchor-link" href="#Orthonormal-bases">¶</a></h2><p>Any basis $\{\vert e_i\rangle\} \in \mathbb{C}^n$ that satisfies</p>
+<p>$$
+\langle e_i\vert e_j\rangle = \delta_{ij} := \left\{
+\begin{array}{ll}
+1, &amp; \text{if } i = j; \\
+0, &amp; \text{otherwise.}
+\end{array}
+\right.
+$$</p>
+<p>is called an <em>orthonormal basis</em>. It turns out that orthonormal bases are convenient for many purposes. For example, let $\vert x\rangle = \sum_{i=1}^{n}{\beta_i \vert e_i\rangle}$, the inner product of $\vert x\rangle$ and $\langle e_j\vert$ yields</p>
+<p>$$
+\langle e_j\vert x\rangle = \sum_{i=1}^{n}{\beta_i \langle e_j\vert e_i\rangle} = \sum_{i=1}^{n}{\beta_i \delta_{ji}} = \beta_j.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-22">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-completeness-relation">The completeness relation<a class="anchor-link" href="#The-completeness-relation">¶</a></h2><p>Therefore, $\beta_j = \langle e_j\vert x\rangle$. Substituting this result in the expansion of $\vert x\rangle$, we obtain</p>
+<p>$$
+\vert x\rangle = \sum_{i=1}^{n}{\langle e_i\vert x\rangle \vert e_i\rangle} = \sum_{i=1}^{n}{\vert e_i\rangle\langle e_i\vert x\rangle} = \left(\sum_{i=1}^{n}{\vert e_i\rangle\langle e_i\vert}\right)\vert x\rangle.
+$$</p>
+<p>Since $\vert x\rangle$ is arbitrary, we obtain <em>the completeness relation</em></p>
+<p>$$
+\sum_{i=1}^{n}{\vert e_i\rangle\langle e_i\vert} = \mathbb{I}_n,
+$$</p>
+<p>where $\mathbb{I}_n$ is the $n\times n$ identity matrix.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-23">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Projectors">Projectors<a class="anchor-link" href="#Projectors">¶</a></h2><p>The matrix $P_k = \vert e_k\rangle\langle e_k\vert$ is called a <em>projector matrix</em>. The set $\{P_k, 1\leq k \leq n\}$ satisfies the following conditions</p>
+<ol>
+<li>$P_k^2 = P_k$</li>
+<li>$P_kP_j = 0 \ (k\ne j)$</li>
+<li>$\sum_k{P_k} = \mathbb{I}_n$ (completeness relation)</li>
+</ol>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-24">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Projectors:-example">Projectors: example<a class="anchor-link" href="#Projectors:-example">¶</a></h2><p><strong>Example.</strong> Verify that the conditions above hold for the set</p>
+<p>$$
+\vert e_1\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+1 \end{pmatrix}\qquad \vert e_2\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+-1 \end{pmatrix}.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-25">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Linear-Operators-&amp;-Matrices">Linear Operators &amp; Matrices<a class="anchor-link" href="#Linear-Operators-&amp;-Matrices">¶</a></h2><p>Any $n\times n$ complex matrix $A$ with entries $A_{ij}$ is a linear operator mapping vectors from the vector space $\mathbb{C}^n$ to the vector space $\mathbb{C}^n$</p>
+<p>$$
+A\left(\sum_{i=1}^{n}{}\alpha_i\vert v_i\rangle\right) = \sum_{i=1}^{n}{}\alpha_iA\vert v_i\rangle
+$$</p>
+<p>The following matrices are important linear operators in our study.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-26">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-outer-product">The outer product<a class="anchor-link" href="#The-outer-product">¶</a></h2><p>The <strong>outer product</strong> is a linear operator from $\mathbb{C}^n$ to $\mathbb{C}^n$ given by $\vert w\rangle\langle v\vert.$ What exactly is $\vert w\rangle\langle v\vert$? The outer product is a matrix operator and the following example can be taken as a constructive definition.</p>
+<div class="box thm">
+<p><strong>Definition.</strong> The outer product $\vert w\rangle\langle v\vert$ of, for example, $\vert w\rangle \in \mathbb{C}^4$ and $\vert v\rangle \in \mathbb{C}^3$ is</p>
+</div>
+<p>$$
+\vert w\rangle\langle v\vert := \begin{pmatrix}w_1 \\
+w_2 \\
+w_3 \\
+w_4 \end{pmatrix}\begin{pmatrix}v_1^* &amp; v_2^* &amp; v_3^* \end{pmatrix} = \begin{pmatrix}w_1v_1^* &amp; w_1v_2^* &amp; w_1v_3^* \\
+w_2v_1^* &amp; w_2v_2^* &amp; w_2v_3^* \\
+w_3v_1^* &amp; w_3v_2^* &amp; w_3v_3^* \\
+w_4v_1^* &amp; w_4v_2^* &amp; w_4v_3^* \end{pmatrix}.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-27">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-outer-product:-example">The outer product: example<a class="anchor-link" href="#The-outer-product:-example">¶</a></h2><p><strong>Example.</strong> Determine the outer products $\vert e_1\rangle\langle e_2\vert$, and $\vert e_2\rangle\langle e_1\vert$ for</p>
+<p>$$
+\vert e_1\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+1 \end{pmatrix}\qquad \vert e_2\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+-1 \end{pmatrix}.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-28">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-identity-matrix">The identity matrix<a class="anchor-link" href="#The-identity-matrix">¶</a></h2><p><strong>Example.</strong> The <strong>identity matrix</strong> can be written as a sum of outer products. In particular,</p>
+<p>$$
+\sum^{n}_{i=1}{\vert i\rangle\langle i\vert} = \mathbb{I}_n,
+$$</p>
+<p>where $\vert i\rangle \in \mathbb{C}^n$ denotes the $n$-dimensional orthonormal basis vector that has a 1 in position $i$ and 0 elsewhere.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-29">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Vectors-as-outer-products">Vectors as outer products<a class="anchor-link" href="#Vectors-as-outer-products">¶</a></h2><p><strong>Example.</strong> Any vector $\vert v\rangle$ can be written using an outer product representation. Taking the orthonormal basis $\{\vert i\rangle \in \mathbb{C}^n\}$, defined above, we have</p>
+<p>$$
+\vert v\rangle = \left(\sum_{i}{\vert i\rangle\langle i\vert}\right)\vert v\rangle = \sum_{i}{}\vert i\rangle \langle i\vert v\rangle = \sum_{i}{}\langle i\vert v\rangle \vert i\rangle = \sum_{i}{v_i\vert i\rangle}
+$$</p>
+<p>where $v_i = \langle i\vert v\rangle.$</p>
+<p><strong>Example.</strong> $\vert v\rangle = \sqrt{2/3}\vert 0\rangle + i\sqrt{1/3}\vert 1\rangle$ where $v_0 = \sqrt{2/3}$ and $v_1 = i\sqrt{1/3}.$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-30">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Operators-as-outer-products">Operators as outer products<a class="anchor-link" href="#Operators-as-outer-products">¶</a></h2><p><strong>Example.</strong> Any linear operator $A$ can be written with respect to an orthonormal basis as:</p>
+<p>$$
+\begin{aligned}A &amp;= \left(\sum_i{\vert i\rangle\langle i\vert}\right)A\left(\sum_j{\vert j\rangle\langle j\vert}\right) \\ &amp;= \sum_i\sum_j{\vert i\rangle\langle i\vert}A{\vert j\rangle\langle j\vert} \\ &amp;= \sum_{ij}{\vert i\rangle\langle j\vert A_{ij}}\end{aligned}
+$$</p>
+<p>where $A_{ij} = \langle i\vert A\vert j\rangle$. When viewed as a matrix, $i$ is the row and $j$ is the column.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-31">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Operators-as-outer-products:-example">Operators as outer products: example<a class="anchor-link" href="#Operators-as-outer-products:-example">¶</a></h2><p><strong>Example.</strong></p>
+<p>$$
+A=\begin{pmatrix}1 &amp; 1+i \\
+2 &amp; 3+2i \end{pmatrix} = \vert 0\rangle\langle 0\vert + (1+i)\vert 0\rangle\langle 1\vert +2\vert 1\rangle\langle 0\vert +(3+2i)\vert 1\rangle\langle 1\vert.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-32">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-Hermitian-conjugate">The Hermitian conjugate<a class="anchor-link" href="#The-Hermitian-conjugate">¶</a></h2><p>The <strong>Hermitian conjugate</strong> (or adjoint) $A^\dagger$ of an operator $A$ is defined as</p>
+<p>$$
+\langle u\vert Av\rangle = \langle A^\dagger u\vert v\rangle = \langle v\vert A^\dagger u\rangle^*.
+$$</p>
+<p>This basically means that the Hermitian conjugate $A^\dagger$ is the complex conjugate transpose of $A$. Note that $\vert v\rangle^\dagger = \langle v\vert$ and $(A\vert v\rangle)^\dagger = \langle v\vert A^\dagger$, and $(AB)^\dagger = B^\dagger A^\dagger$.</p>
+<p><strong>Example.</strong> Determine the Hermitian conjugate of $A = \begin{pmatrix}1 &amp; 1+i \\ 2 &amp; 3+2i \end{pmatrix}$.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-33">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Hermitian-operators">Hermitian operators<a class="anchor-link" href="#Hermitian-operators">¶</a></h2><p>An operator $A$ is said to be <strong>Hermitian</strong> (or self-adjoint) if $A^\dagger =A$. An important fact of Hermitian operators is that they possess real eigenvalues.</p>
+<p><strong>Example.</strong> The matrix given by</p>
+<p>$$
+\begin{pmatrix}1 &amp; 2+3i \\
+2-3i &amp; 5 \end{pmatrix}
+$$</p>
+<p>is indeed Hermitian.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-34">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Unitary-operators">Unitary operators<a class="anchor-link" href="#Unitary-operators">¶</a></h2><p>An operator $U$ is said to be <strong>unitary</strong> if $UU^\dagger = \mathbb{I}_n$. Unitary operators preserve the inner product of vectors, which translates as</p>
+<p>$$
+\begin{aligned}\langle u\vert v\rangle
+&amp;= \langle u\vert U^\dagger U\vert v\rangle,\end{aligned}
+$$</p>
+<p>that is, the inner product between $\vert u\rangle$ and $\vert v\rangle$ is the same as the inner product between $U\vert u\rangle$ and $U\vert v\rangle$.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-35">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-Pauli-matrices">The Pauli matrices<a class="anchor-link" href="#The-Pauli-matrices">¶</a></h2><p>A basis for the set of $2\times 2$ Hermitian matrices is given in terms of the famous <strong>Pauli matrices</strong>. The Pauli matrices are defined as</p>
+<p>$$
+\sigma_x = \begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix} \qquad \sigma_z = \begin{pmatrix}1 &amp; 0 \\
+0 &amp; -1 \end{pmatrix} \qquad \sigma_y = \begin{pmatrix}0 &amp; -i \\
+i &amp; 0 \end{pmatrix}.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-36">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-Pauli-matrices-continued">The Pauli matrices <small>continued</small><a class="anchor-link" href="#The-Pauli-matrices-continued">¶</a></h2><p>Their, respective, normalised eigenvectors are</p>
+<p>$$
+\begin{aligned}\vert \nearrow\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+1 \end{pmatrix} \quad &amp; \quad \vert \searrow\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+-1 \end{pmatrix} \\ \vert \uparrow\rangle = \begin{pmatrix}1 \\
+0 \end{pmatrix} \quad &amp; \quad \vert \downarrow\rangle = \begin{pmatrix}0 \\
+1 \end{pmatrix} \\
+\\
+\vert \otimes\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+i \end{pmatrix} \quad &amp; \quad \vert \odot\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}1 \\
+-i \end{pmatrix}.\end{aligned}
+$$</p>
+<p>We care about the Pauli matrices because along with the identity matrix, the set $\{\mathbb{I}, \sigma_x, \sigma_y, \sigma_z\}$ forms an orthogonal basis of the $2\times 2$ Hermitian matrices.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-37">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Tensor-Product">Tensor Product<a class="anchor-link" href="#Tensor-Product">¶</a></h2><p>The tensor product is a way to join two (or more) vector spaces to form a larger vector space.</p>
+<p>It is crucial for understanding the quantum mechanics of composite quantum systems.</p>
+<p>Thus, if $\mathbb{C}^m$ and $\mathbb{C}^n$ are two vector spaces, the tensor product vector space $\mathbb{C}^m\otimes \mathbb{C}^n$ has dimension $mn$.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-38">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Tensor-product:-example">Tensor product: example<a class="anchor-link" href="#Tensor-product:-example">¶</a></h2><p><strong>Example.</strong> If $\vert v\rangle = \begin{pmatrix}v_0 \\ v_1 \end{pmatrix} \in \mathbb{C}^2$ and $\vert w\rangle = \begin{pmatrix}w_0 \\ w_1 \end{pmatrix} \in \mathbb{C}^2$, then the tensor product of $\vert v\rangle$ and $\vert w\rangle$, written $\vert v\rangle\otimes\vert w\rangle \in \mathbb{C}^2 \otimes \mathbb{C}^2 (\cong \mathbb{C}^4)$, is defined to be</p>
+<p>$$
+\vert v\rangle\otimes\vert w\rangle = \begin{pmatrix}v_0 \\
+v_1 \end{pmatrix} \otimes \begin{pmatrix}w_0 \\
+w_1 \end{pmatrix} = \begin{pmatrix}v_0.w_0 \\
+v_0.w_1 \\
+v_1.w_0 \\
+v_1.w_1 \end{pmatrix}.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-39">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="A-basis-for-the-tensor-product">A basis for the tensor product<a class="anchor-link" href="#A-basis-for-the-tensor-product">¶</a></h2><p><strong>Example.</strong> Consider the computational basis $\{\vert 0\rangle, \vert 1\rangle\}$ of $\mathbb{C}^2$, where</p>
+<p>$$
+\vert 0\rangle = \begin{pmatrix}1 \\
+0 \end{pmatrix}
+\in \mathbb{C}^2 \ \textrm{and} \ \vert 1\rangle = \begin{pmatrix}0 \\
+1 \end{pmatrix}
+\in \mathbb{C}^2.
+$$</p>
+<p>Write down a basis for $\mathbb{C}^2 \otimes \mathbb{C}^2$. We do this by taking the tensor product of all combinations of the basis $\{\vert 0\rangle, \vert 1\rangle\}$. This is given as</p>
+<p>$$
+\vert 0\rangle \otimes \vert 0\rangle = \begin{pmatrix}1 \\
+0 \\
+0 \\
+0 \end{pmatrix} \qquad
+\vert 0\rangle \otimes \vert 1\rangle = \begin{pmatrix}0 \\
+1 \\
+0 \\
+0 \end{pmatrix} \qquad\vert 1\rangle \otimes \vert 0\rangle = \begin{pmatrix}0 \\
+0 \\
+1 \\
+0 \end{pmatrix} \qquad \vert 1\rangle \otimes \vert 1\rangle = \begin{pmatrix}0 \\
+0 \\
+0 \\
+1 \end{pmatrix}.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-40">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Properties-of-the-tensor-product">Properties of the tensor product<a class="anchor-link" href="#Properties-of-the-tensor-product">¶</a></h2><p>The tensor product obeys the following properties:</p>
+<p>1. $z(\vert v\rangle\otimes \vert w\rangle) = z(\vert v\rangle)\otimes \vert w\rangle = \vert v\rangle\otimes (z\vert w\rangle) \ (z\in \mathbb{C})$</p>
+<p>2. $(\vert v_1\rangle+ \vert v_2\rangle)\otimes \vert w\rangle = \vert v_1\rangle\otimes \vert w\rangle+ \vert v_2\rangle\otimes \vert w\rangle$</p>
+<p>3. $\vert v\rangle\otimes (\vert w_1\rangle+ \vert w_2\rangle) = \vert v\rangle\otimes \vert w_1\rangle+ \vert v\rangle\otimes \vert w_2\rangle$</p>
+<p>We denote a vector $\vert v\rangle$ tensored with itself $k$ times as $\vert v\rangle^{\otimes k}$.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-41">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-tensor-product-of-operators">The tensor product of operators<a class="anchor-link" href="#The-tensor-product-of-operators">¶</a></h2><p>The matrix representation of the tensor product of operators is given as follows. Let $A_{ij}$ be the matrix elements of $A$ and $B_{kl}$ of the operator $B$. Then</p>
+<p>$$
+A\otimes B = \begin{pmatrix}A_{11}B &amp; A_{12}B &amp; \dots &amp; A_{1n}B \\
+A_{21}B &amp; A_{22}B &amp; \dots &amp; A_{2n}B \\
+\vdots &amp; \vdots &amp; \dots &amp; \vdots \\
+A_{m1}B &amp; A_{m2}B &amp; \dots &amp; A_{mn}B \end{pmatrix}.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-42">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-tensor-product-of-operators:-example">The tensor product of operators: example<a class="anchor-link" href="#The-tensor-product-of-operators:-example">¶</a></h2><p><strong>Example.</strong></p>
+<p>$$
+\begin{pmatrix}1 &amp; 2 \\
+0 &amp; 4 \end{pmatrix} \otimes \begin{pmatrix}2 &amp; 1 \\
+3 &amp; i \end{pmatrix} = \begin{pmatrix}1\begin{pmatrix}2 &amp; 1\\
+3&amp; i \end{pmatrix} &amp; 2\begin{pmatrix}2 &amp; 1\\
+3&amp; i \end{pmatrix} \\
+0\begin{pmatrix}2 &amp; 1\\
+3&amp; i \end{pmatrix} &amp; 4\begin{pmatrix}2 &amp; 1\\
+3&amp; i \end{pmatrix} \end{pmatrix}= \begin{pmatrix}2 &amp; 1 &amp; 4 &amp; 2 \\
+3 &amp; i &amp; 6 &amp; 2i \\
+0 &amp; 0 &amp; 8 &amp; 4 \\
+0 &amp; 0 &amp; 12 &amp; 4i \end{pmatrix}.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-43">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Operators-acting-on-tensor-products">Operators acting on tensor products<a class="anchor-link" href="#Operators-acting-on-tensor-products">¶</a></h2><p>Finally, we observe that</p>
+<p>$$
+(A\otimes B)(\vert v\rangle\otimes \vert w\rangle) = A\vert v\rangle\otimes B\vert w\rangle.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-44">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Try-it-in-Python">Try it in Python<a class="anchor-link" href="#Try-it-in-Python">¶</a></h2><p>Checking the projector conditions, and working with tensor products and Pauli matrices.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-45">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Try-it-in-Python-continued">Try it in Python <small>continued</small><a class="anchor-link" href="#Try-it-in-Python-continued">¶</a></h2>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell-46">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">e1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">e2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"&lt;e1|e1&gt; ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vdot</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span> <span class="n">e1</span><span class="p">),</span> <span class="mi">10</span><span class="p">))</span>   <span class="c1"># vdot conjugates its first argument</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"&lt;e1|e2&gt; ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vdot</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span> <span class="n">e2</span><span class="p">),</span> <span class="mi">10</span><span class="p">))</span>
+
+<span class="n">P1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span> <span class="n">e1</span><span class="o">.</span><span class="n">conj</span><span class="p">())</span>                      <span class="c1"># projector |e1&gt;&lt;e1|</span>
+<span class="n">P2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">e2</span><span class="p">,</span> <span class="n">e2</span><span class="o">.</span><span class="n">conj</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"P1 squared is P1: "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">P1</span> <span class="o">@</span> <span class="n">P1</span><span class="p">,</span> <span class="n">P1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"P1 P2 is zero:    "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">P1</span> <span class="o">@</span> <span class="n">P2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"P1 + P2 is I:     "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">P1</span> <span class="o">+</span> <span class="n">P2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>&lt;e1|e1&gt; = 1.0
+&lt;e1|e2&gt; = -0.0
+P1 squared is P1:  True
+P1 P2 is zero:     True
+P1 + P2 is I:      True
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-47">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Try-it-in-Python-continued">Try it in Python <small>continued</small><a class="anchor-link" href="#Try-it-in-Python-continued">¶</a></h2>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_compact" id="cell-id=cell-48">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -7533,22 +8097,6 @@ sigma_y: eigenvalues [-1.  1.]  Hermitian: True  unitary: True
 sigma_z: eigenvalues [-1.  1.]  Hermitian: True  unitary: True
 </pre>
 </div>
-</div>
-</div>
-</div>
-</div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-21">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Review">Review<a class="anchor-link" href="#Review">¶</a></h2><ul>
-<li>Kets, bras, and the inner product $\langle x\vert y\rangle$</li>
-<li>Orthonormal bases, projectors and completeness</li>
-<li>Hermitian and unitary operators, and the Pauli matrices</li>
-<li>The tensor product joins systems together</li>
-</ul>
 </div>
 </div>
 </div>

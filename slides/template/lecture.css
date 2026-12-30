@@ -34,3 +34,8 @@ main { height: 100%; }
 .reveal .jp-RenderedHTMLCommon :is(td, th) { padding: 7px 15px; text-align: center; max-width: none; }
 .reveal .jp-RenderedHTMLCommon :is(td, th):first-child { text-align: left; }
 .reveal .jp-RenderedHTMLCommon tbody tr { background: none; border-bottom: 1px solid #d9dde3; }
+.reveal .celltag_compact .highlight pre, .reveal .celltag_compact .jp-RenderedText pre { font-size: 16px; }
+.reveal .jp-RenderedHTMLCommon h2 small { font-size: .5em; font-weight: 400; color: #636a76; margin-left: .5em; }
+.reveal .fit table { font-size: .83em !important; }
+.reveal .jp-InputArea-editor pre { white-space: pre-wrap; }
+.reveal .celltag_compact .jp-RenderedImage img { max-height: 290px; }

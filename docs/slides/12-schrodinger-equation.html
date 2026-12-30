@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>Schrödinger's equation</title>
+<title>Evolving a Quantum Memory Register — Schrödinger’s Equation</title>
 <style type="text/css">
 /**
  * reveal.js 5.2.0
@@ -7230,6 +7230,11 @@ main { height: 100%; }
 .reveal .jp-RenderedHTMLCommon :is(td, th) { padding: 7px 15px; text-align: center; max-width: none; }
 .reveal .jp-RenderedHTMLCommon :is(td, th):first-child { text-align: left; }
 .reveal .jp-RenderedHTMLCommon tbody tr { background: none; border-bottom: 1px solid #d9dde3; }
+.reveal .celltag_compact .highlight pre, .reveal .celltag_compact .jp-RenderedText pre { font-size: 16px; }
+.reveal .jp-RenderedHTMLCommon h2 small { font-size: .5em; font-weight: 400; color: #636a76; margin-left: .5em; }
+.reveal .fit table { font-size: .83em !important; }
+.reveal .jp-InputArea-editor pre { white-space: pre-wrap; }
+.reveal .celltag_compact .jp-RenderedImage img { max-height: 290px; }
 </style>
 <script>
 window.MathJax = {
@@ -7250,7 +7255,7 @@ window.MathJax = {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Schr%C3%B6dinger's-equation">Schrödinger's equation<a class="anchor-link" href="#Schr%C3%B6dinger's-equation">¶</a></h1><p>Lecture 15</p>
+<h1 id="Evolving-a-Quantum-Memory-Register-%E2%80%94-Schr%C3%B6dinger%E2%80%99s-Equation">Evolving a Quantum Memory Register — Schrödinger’s Equation<a class="anchor-link" href="#Evolving-a-Quantum-Memory-Register-%E2%80%94-Schr%C3%B6dinger%E2%80%99s-Equation">¶</a></h1><p>Lecture 15</p>
 <p class="byline">Dr Colin Wilmott · Nottingham Trent University<br/>MATH44021 Quantum Computing &amp; Cryptography</p>
 </div>
 </div>
@@ -7262,56 +7267,69 @@ window.MathJax = {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="How-does-a-qubit-evolve?">How does a qubit evolve?<a class="anchor-link" href="#How-does-a-qubit-evolve?">¶</a></h2><p>Any isolated quantum system, including a memory register, obeys</p>
-<p>$$i\hbar\frac{\partial\vert \psi(t)\rangle}{\partial t}=H\vert \psi(t)\rangle$$</p>
+<h2 id="How-does-a-quantum-state-evolve?">How does a quantum state evolve?<a class="anchor-link" href="#How-does-a-quantum-state-evolve?">¶</a></h2><p>How does a qubit / multi-qubit state evolve with time, and how can we control this evolution to enact a purposeful quantum computation?</p>
+<p>In 1926, Erwin Schrödinger discovered an equation that describes how (any) isolated quantum system evolves in time.</p>
+<p>Since a quantum memory register is nothing more than an isolated quantum system, it too must be described by Schrödinger’s equation.</p>
+<p>Regardless of the precise details of the physical system, Schrödinger’s equation <em>always</em> takes the form:</p>
+<p>$$
+\frac{i\hbar\, \partial\vert \psi(t)\rangle}{\partial t} = H\vert \psi(t)\rangle.
+$$</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-02">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>$H$ is the <strong>Hamiltonian</strong>: a Hermitian matrix whose eigenvalues are the possible energies.</p>
+<h2 id="How-does-a-quantum-state-evolve?-continued">How does a quantum state evolve? <small>continued</small><a class="anchor-link" href="#How-does-a-quantum-state-evolve?-continued">¶</a></h2><p>$H :=$ time independent Hermitian matrix called the Hamiltonian.</p>
+<p>Schrödinger’s Equation is a linear 1st order deterministic PDE. Linearity means that sums of solutions to the equation are also solutions to the equation.</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-03">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="The-solution-is-unitary">The solution is unitary<a class="anchor-link" href="#The-solution-is-unitary">¶</a></h2><p>When $H$ does not depend on time,</p>
-<p>$$\vert \psi_t\rangle=U(t)\vert \psi_0\rangle, \qquad U(t)=\exp(-iHt/\hbar)$$</p>
+<h2 id="Hamiltonians">Hamiltonians<a class="anchor-link" href="#Hamiltonians">¶</a></h2><p>The Hamiltonian, $H$, is the observable corresponding to the total energy of the system, and its eigenvalues are the possible values one can obtain when one measures (or observes) the total energy of the system.</p>
+<p>The Hamiltonian $H$ for a particular quantum physical system is built up from knowledge of the elementary interactions available in the system, and it can be written in terms of operator products using Pauli matrices.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-04">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Here $\exp$ is the <strong>matrix exponential</strong>:</p>
-<p>$$e^A=\mathbb{I}+A+\frac{A^2}{2!}+\frac{A^3}{3!}+\cdots$$</p>
+<h2 id="The-Hamiltonian-as-a-matrix">The Hamiltonian as a matrix<a class="anchor-link" href="#The-Hamiltonian-as-a-matrix">¶</a></h2><p>The fact that $H$ is the observable for the total energy of the $n$-qubit system means that $H$ is a $2^n \times 2^n$ dimensional Hermitian matrix:</p>
+<p>$$
+H = \sum_i E_i \vert \psi_i\rangle \langle \psi_i\vert
+$$</p>
+<p>$$
+H = \begin{pmatrix} E_0 &amp; &amp; 0 \\ &amp; E_1 &amp; \\ &amp; &amp; \ddots &amp; \\ 0 &amp; &amp; &amp; E_{2^n - 1} \end{pmatrix}.
+$$</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-05">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Rotation-gates">Rotation gates<a class="anchor-link" href="#Rotation-gates">¶</a></h2><p>$$R_x(\theta)=e^{-i\theta X/2}=\begin{pmatrix}\cos\frac\theta2&amp;-i\sin\frac\theta2\\-i\sin\frac\theta2&amp;\cos\frac\theta2\end{pmatrix}$$</p>
-<p>$$R_y(\theta)=e^{-i\theta Y/2}=\begin{pmatrix}\cos\frac\theta2&amp;-\sin\frac\theta2\\ \sin\frac\theta2&amp;\cos\frac\theta2\end{pmatrix}$$</p>
-<p>$$R_z(\theta)=e^{-i\theta Z/2}=\begin{pmatrix}e^{-i\theta/2}&amp;0\\0&amp;e^{i\theta/2}\end{pmatrix} \qquad Ph(\delta)=e^{i\delta}I$$</p>
+<h2 id="Solving-the-equation">Solving the equation<a class="anchor-link" href="#Solving-the-equation">¶</a></h2><p>$\star$ Solution is a unitary evolution of the initial state.</p>
+<p>Once the Hamiltonian is known the Schrödinger equation can be solved. The simplest case is that of a time-independent Hamiltonian. In this case, the solution to the Schrödinger equation is:</p>
+<p>$$
+U(t) = \exp(-iHt/\hbar).
+$$</p>
 </div>
 </div>
 </div>
@@ -7322,113 +7340,333 @@ window.MathJax = {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Deriving-$R_z(%5Ctheta)$">Deriving $R_z(\theta)$<a class="anchor-link" href="#Deriving-$R_z(%5Ctheta)$">¶</a></h2><p>Expand the exponential, using $Z^{2n}=I$ and $Z^{2n+1}=Z$:</p>
-<p>$$R_z(\theta)=\left(1-\frac{(\theta/2)^2}{2!}+\cdots\right)I-i\left(\frac{\theta}{2}-\frac{(\theta/2)^3}{3!}+\cdots\right)Z$$</p>
+<h2 id="The-evolved-state">The evolved state<a class="anchor-link" href="#The-evolved-state">¶</a></h2><p>That is,</p>
+<p>$$
+\begin{aligned}\vert \psi_t\rangle &amp;= U(t)\vert \psi_0\rangle \\
+&amp;= \exp(-iHt/\hbar)\vert \psi_0\rangle.\end{aligned}
+$$</p>
+<p>$U(t)$ is therefore <em>the matrix exponential</em> of $-iHt/\hbar$.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-07">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>$$=\cos\left(\tfrac\theta2\right)I-i\sin\left(\tfrac\theta2\right)Z=\begin{pmatrix}e^{-i\theta/2}&amp;0\\0&amp;e^{i\theta/2}\end{pmatrix}$$</p>
+<h2 id="The-matrix-exponential">The matrix exponential<a class="anchor-link" href="#The-matrix-exponential">¶</a></h2><p>If $A$ is any matrix, the matrix exponential is</p>
+<p>$$
+e^A = \mathbb{I} + A + \frac{A^2}{2!} + \frac{A^3}{3!} + \frac{A^4}{4!} + \cdots
+$$</p>
+<p>As $H$ is Hermitian, $\exp(-iHt/\hbar)$ is unitary.</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-08">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Familiar-gates-from-rotations">Familiar gates from rotations<a class="anchor-link" href="#Familiar-gates-from-rotations">¶</a></h2><p>$$\begin{aligned}\mathrm{NOT}&amp;\equiv R_x(\pi)\cdot Ph\left(\tfrac\pi2\right)\\ \sqrt{\mathrm{NOT}}&amp;\equiv R_x\left(\tfrac\pi2\right)\cdot Ph\left(\tfrac\pi4\right)\\ H&amp;\equiv R_x(\pi)\cdot R_y\left(\tfrac\pi2\right)\cdot Ph\left(\tfrac\pi2\right)\end{aligned}$$</p>
+<h2 id="Rotation-gates">Rotation gates<a class="anchor-link" href="#Rotation-gates">¶</a></h2><p>What are the quantum gates that rotate a qubit state about the $x$-, $y$-, or $z$-axes? We claim that these gates can be built from Pauli $X$, $Y$, $Z$ and $\mathbb{I}$ matrices. Let us define the following unitary matrices</p>
+<p>$$
+R_x(\theta),\quad R_y(\theta),\quad R_z(\theta) \quad\text{and}\quad Ph
+$$</p>
+<p>from Hamiltonians chosen to be, respectively, the four Pauli matrices $X, Y, Z$, and $I$.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-09">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Exercise.</strong> Confirm this is the case.</p>
+<h2 id="The-rotation-matrices">The rotation matrices<a class="anchor-link" href="#The-rotation-matrices">¶</a></h2><div class="fit" style="font-size: 93%">
+<p>$$
+\begin{aligned}R_x(\theta) &amp;= \exp(-i\theta X/2) =
+\begin{pmatrix} \cos\tfrac{\theta}{2} &amp; -i\sin\tfrac{\theta}{2} \\ -i\sin\tfrac{\theta}{2} &amp; \cos\tfrac{\theta}{2} \end{pmatrix} \\[10pt]
+R_y(\theta) &amp;= \exp(-i\theta Y/2) =
+\begin{pmatrix} \cos\tfrac{\theta}{2} &amp; -\sin\tfrac{\theta}{2} \\ \sin\tfrac{\theta}{2} &amp; \cos\tfrac{\theta}{2} \end{pmatrix} \\[10pt]
+R_z(\theta) &amp;= \exp(-i\theta Z/2) =
+\begin{pmatrix} e^{-i\theta/2} &amp; 0 \\ 0 &amp; e^{i\theta/2} \end{pmatrix} \\[10pt]
+Ph(\delta) &amp;= e^{i\delta}
+\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}.\end{aligned}
+$$</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-10">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="A-full-turn-is-not-enough">A full turn is not enough<a class="anchor-link" href="#A-full-turn-is-not-enough">¶</a></h2><p>$$R_z(2\pi)\vert \psi\rangle=-\vert \psi\rangle$$</p>
-<p>To restore a state exactly, rotate it through $4\pi$ on the Bloch sphere!</p>
+<h2 id="Deriving-$R_z(%5Ctheta)$">Deriving $R_z(\theta)$<a class="anchor-link" href="#Deriving-$R_z(%5Ctheta)$">¶</a></h2><p>How do we compute the $z$ rotation matrix? That is, determine</p>
+<p>$$
+R_z(\theta) = \exp(-i\theta Z/2).
+$$</p>
+<p>Taking a Taylor expansion (the Taylor series):</p>
+<p>$$
+\begin{aligned}R_z(\theta) &amp;= I - i \left(\tfrac{\theta}{2}\right) Z + \frac{1}{2!}\left(-i\tfrac{\theta}{2}Z\right)^2 + \frac{1}{3!}\left(-i\tfrac{\theta}{2}Z\right)^3 + \cdots \\
+&amp;= I - i \left(\tfrac{\theta}{2}\right) Z + \frac{i^2}{2!}\left(\tfrac{\theta}{2}\right)^2 Z^2 + \cdots\end{aligned}
+$$</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-11">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>CNOT from C-Sign:</strong></p>
-<p>$$\mathrm{CNOT}\equiv\left(\mathbb{I}_2\otimes R_y\left(\tfrac\pi2\right)\right)\cdot\text{C-Sign}\cdot\left(\mathbb{I}_2\otimes R_y\left(-\tfrac\pi2\right)\right)$$</p>
+<h2 id="Deriving-$R_z(%5Ctheta)$:-collecting-terms">Deriving $R_z(\theta)$: collecting terms<a class="anchor-link" href="#Deriving-$R_z(%5Ctheta)$:-collecting-terms">¶</a></h2><p>Noting $Z^{2n} = I$ and $Z^{2n+1} = Z$,</p>
+<p>we have</p>
+<p>$$
+\begin{aligned}R_z(\theta) &amp;= I - i\tfrac{\theta}{2}\,Z - \frac{(\theta/2)^2}{2!}\,I + \frac{i(\theta/2)^3}{3!}\,Z + \frac{(\theta/2)^4}{4!}\,I + \cdots \\[6pt]
+&amp;= \left(1 - \frac{(\theta/2)^2}{2!} + \frac{(\theta/2)^4}{4!} + \cdots\right)I_2 - i\left(\frac{(\theta/2)}{1!} - \frac{(\theta/2)^3}{3!} + \frac{(\theta/2)^5}{5!} + \cdots\right)Z \\[6pt]
+&amp;= \cos \left(\tfrac{\theta}{2}\right)I - i\sin \left(\tfrac{\theta}{2}\right)Z\end{aligned}
+$$</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-12">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Example">Example<a class="anchor-link" href="#Example">¶</a></h2><p>Rotate $\vert \psi(\pi/2,\pi/2)\rangle=\tfrac{1}{\sqrt2}(\vert 0\rangle+i\vert 1\rangle)$ by $\pi/2$ about the $z$-axis.</p>
+<h2 id="Deriving-$R_z(%5Ctheta)$:-collecting-terms-continued">Deriving $R_z(\theta)$: collecting terms <small>continued</small><a class="anchor-link" href="#Deriving-$R_z(%5Ctheta)$:-collecting-terms-continued">¶</a></h2><p>$$
+\begin{aligned}&amp;= \begin{pmatrix} \cos\tfrac{\theta}{2} &amp; 0 \\ 0 &amp; \cos\tfrac{\theta}{2} \end{pmatrix}
+- i\begin{pmatrix} \sin\tfrac{\theta}{2} &amp; 0 \\ 0 &amp; -\sin\tfrac{\theta}{2} \end{pmatrix} \\[6pt]
+&amp;= \begin{pmatrix} e^{-i\theta/2} &amp; 0 \\ 0 &amp; e^{i\theta/2} \end{pmatrix}.\end{aligned}
+$$</p>
 </div>
 </div>
 </div>
-</div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-13">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>$$R_z\left(\tfrac\pi2\right)\vert \psi\rangle=\frac{e^{-i\pi/4}}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}\cong\frac{\vert 0\rangle-\vert 1\rangle}{\sqrt2}$$</p>
+<h2 id="$R_z(%5Ctheta)$-up-to-a-phase">$R_z(\theta)$ up to a phase<a class="anchor-link" href="#$R_z(%5Ctheta)$-up-to-a-phase">¶</a></h2><p>Multiplying by $e^{i\theta/2}$, we have</p>
+<p>$$
+\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; e^{i\theta} \end{pmatrix}, \quad\text{as desired.}
+$$</p>
+<p><strong>Question:</strong> Implement $R_z(\theta)\vert \psi\rangle$.</p>
 </div>
 </div>
 </div>
-</div></div><div class="fragment">
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>On the sphere, this is a quarter turn round the equator, from $\vert +i\rangle$ to $\vert -\rangle$.</p>
+<h2 id="Familiar-gates-from-rotations">Familiar gates from rotations<a class="anchor-link" href="#Familiar-gates-from-rotations">¶</a></h2><p>The NOT, $\sqrt{\text{NOT}}$ and Hadamard gates can all be obtained via sequences of rotation gates. For example,</p>
+<p>$$
+\begin{aligned}\mathrm{NOT} &amp;\equiv R_x(\pi)\cdot Ph \left(\tfrac{\pi}{2}\right) \\
+&amp;\equiv R_y(\pi)\cdot R_z(\pi)\cdot Ph \left(\tfrac{\pi}{2}\right) \\[4pt]
+\sqrt{\mathrm{NOT}} &amp;\equiv R_x \left(\tfrac{\pi}{2}\right)\cdot Ph \left(\tfrac{\pi}{4}\right) \\[4pt]
+H &amp;\equiv R_x(\pi)\cdot R_y \left(\tfrac{\pi}{2}\right)\cdot Ph \left(\tfrac{\pi}{2}\right).\end{aligned}
+$$</p>
+<p><strong>Exercise.</strong> Confirm this is the case.</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-15">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Review">Review<a class="anchor-link" href="#Review">¶</a></h2><ul>
-<li>Evolution is $U(t)=\exp(-iHt/\hbar)$, which is unitary because $H$ is Hermitian</li>
-<li>The Pauli matrices generate rotations of the Bloch sphere</li>
-<li>One-qubit gates are rotations, up to a global phase</li>
-</ul>
+<h2 id="Example:-Rotations-about-the-Bloch-Sphere">Example: Rotations about the Bloch Sphere<a class="anchor-link" href="#Example:-Rotations-about-the-Bloch-Sphere">¶</a></h2><p>$$
+R_z(2\pi)\vert \psi\rangle =
+\begin{pmatrix} e^{-i\pi} &amp; 0 \\ 0 &amp; e^{i\pi} \end{pmatrix}
+\begin{pmatrix} \cos(\theta/2) \\ e^{i\phi}\sin(\theta/2) \end{pmatrix}
+= \begin{pmatrix} -\cos(\theta/2) \\ -e^{i\phi}\sin(\theta/2) \end{pmatrix}
+= -\vert \psi\rangle,
+$$</p>
+<p>which has an extra phase of $-1$. To restore a state back to its original form we need to rotate it through $4\pi$ on the Bloch sphere!</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-16">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Building-quantum-gates">Building quantum gates<a class="anchor-link" href="#Building-quantum-gates">¶</a></h2><p><strong>Building quantum gates.</strong></p>
+<p>CNOT from C-Sign (C-$Z$ also): We can obtain a CNOT gate given the ability to achieve 1-qubit gates and C-Sign:</p>
+<p>$$
+\begin{pmatrix} 1&amp;0&amp;0&amp;0 \\ 0&amp;1&amp;0&amp;0 \\ 0&amp;0&amp;0&amp;1 \\ 0&amp;0&amp;1&amp;0 \end{pmatrix}
+\equiv
+\left(\mathbb{I}_2 \otimes R_y \left(\tfrac{\pi}{2}\right)\right)
+\cdot
+\begin{pmatrix} 1&amp;0&amp;0&amp;0 \\ 0&amp;1&amp;0&amp;0 \\ 0&amp;0&amp;1&amp;0 \\ 0&amp;0&amp;0&amp;-1 \end{pmatrix}
+\cdot
+\left(\mathbb{I}_2 \otimes R_y \left(-\tfrac{\pi}{2}\right)\right)
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Rotations-about-the-Bloch-Sphere-(Example)">Rotations about the Bloch Sphere (Example)<a class="anchor-link" href="#Rotations-about-the-Bloch-Sphere-(Example)">¶</a></h2><p>Implement a $\pi/2$-rotation about the $z$-axis for $\vert \psi(\pi/2,\,\pi/2)\rangle$.</p>
+<p>$$
+\begin{aligned}\vert \psi(\pi/2,\,\pi/2)\rangle &amp;= \cos\tfrac{\pi}{4}\vert 0\rangle + e^{i\pi/2}\sin\tfrac{\pi}{4}\vert 1\rangle \\
+&amp;= \frac{\vert 0\rangle + i\vert 1\rangle}{\sqrt{2}}\end{aligned}
+$$</p>
+<p>$$
+R_z \left(\tfrac{\pi}{2}\right) :=
+\begin{pmatrix} e^{-i\pi/4} &amp; 0 \\ 0 &amp; e^{i\pi/4} \end{pmatrix}
+$$</p>
+<p>$$
+\therefore\quad R_z \left(\tfrac{\pi}{2}\right)\vert \psi(\pi/2,\,\pi/2)\rangle = \frac{e^{-i\pi/4}}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix} \cong \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}
+= \frac{\vert 0\rangle - \vert 1\rangle}{\sqrt{2}}.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Rotating-about-another-axis">Rotating about another axis<a class="anchor-link" href="#Rotating-about-another-axis">¶</a></h2><p>Determine the $\pi$-rotation operator along $\mathbf{n}(x,y,z) = \tfrac{1}{\sqrt{2}}X + \tfrac{1}{\sqrt{2}}Z$.</p>
+<p>$$
+\frac{X}{\sqrt{2}} + \frac{Z}{\sqrt{2}} = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Rotating-about-another-axis-continued">Rotating about another axis <small>continued</small><a class="anchor-link" href="#Rotating-about-another-axis-continued">¶</a></h2><p>$$
+\begin{aligned}R_\mathbf{n}(\pi) &amp;= \cos \left(\tfrac{\pi}{2}\right)I - i\sin \left(\tfrac{\pi}{2}\right)\left(\frac{1}{\sqrt{2}}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}\right) \\[6pt]
+&amp;= -\frac{i}{\sqrt{2}}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix} \\[6pt]
+&amp;\quad\text{or}\quad \frac{1}{\sqrt{2}}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix} \equiv \text{Hadamard.}\end{aligned}
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Try-it-in-Python">Try it in Python<a class="anchor-link" href="#Try-it-in-Python">¶</a></h2><p>Building the rotation gates from the matrix exponential.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell-21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">I</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="n">j</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]),</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">H</span> <span class="o">=</span> <span class="p">(</span><span class="n">X</span> <span class="o">+</span> <span class="n">Z</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">expm</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">terms</span><span class="o">=</span><span class="mi">40</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The matrix exponential, straight from its series."""</span>
+    <span class="n">total</span><span class="p">,</span> <span class="n">term</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">A</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">A</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">terms</span><span class="p">):</span>
+        <span class="n">term</span> <span class="o">=</span> <span class="n">term</span> <span class="o">@</span> <span class="n">A</span> <span class="o">/</span> <span class="n">k</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">term</span>
+    <span class="k">return</span> <span class="n">total</span>
+
+<span class="n">R</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">P</span><span class="p">,</span> <span class="n">theta</span><span class="p">:</span> <span class="n">expm</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">theta</span> <span class="o">*</span> <span class="n">P</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">Ph</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">delta</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">delta</span><span class="p">)</span> <span class="o">*</span> <span class="n">I</span>
+<span class="n">pi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-22">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Try-it-in-Python-continued">Try it in Python <small>continued</small><a class="anchor-link" href="#Try-it-in-Python-continued">¶</a></h2>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_compact" id="cell-id=cell-23">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Ry(pi/2) =</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">R</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">real</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NOT = Rx(pi) Ph(pi/2):                 "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">R</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">pi</span><span class="p">)</span> <span class="o">@</span> <span class="n">Ph</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span> <span class="n">X</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NOT = Ry(pi) Rz(pi) Ph(pi/2):          "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">R</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">pi</span><span class="p">)</span> <span class="o">@</span> <span class="n">R</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">pi</span><span class="p">)</span> <span class="o">@</span> <span class="n">Ph</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span> <span class="n">X</span><span class="p">))</span>
+<span class="n">root</span> <span class="o">=</span> <span class="n">R</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span> <span class="o">@</span> <span class="n">Ph</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"(Rx(pi/2) Ph(pi/4)) squared = NOT:     "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">root</span> <span class="o">@</span> <span class="n">root</span><span class="p">,</span> <span class="n">X</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"H = Rx(pi) Ry(pi/2) Ph(pi/2):          "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">R</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">pi</span><span class="p">)</span> <span class="o">@</span> <span class="n">R</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span> <span class="o">@</span> <span class="n">Ph</span><span class="p">(</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">),</span> <span class="n">H</span><span class="p">))</span>
+<span class="n">CNOT</span><span class="p">,</span> <span class="n">CZ</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]]),</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"CNOT from C-Sign:                      "</span><span class="p">,</span>
+      <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">R</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">))</span> <span class="o">@</span> <span class="n">CZ</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">R</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="o">-</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">)),</span> <span class="n">CNOT</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Ry(pi/2) =
+ [[ 0.7071 -0.7071]
+ [ 0.7071  0.7071]]
+NOT = Rx(pi) Ph(pi/2):                  True
+NOT = Ry(pi) Rz(pi) Ph(pi/2):           True
+(Rx(pi/2) Ph(pi/4)) squared = NOT:      True
+H = Rx(pi) Ry(pi/2) Ph(pi/2):           True
+CNOT from C-Sign:                       True
+</pre>
+</div>
 </div>
 </div>
 </div>
